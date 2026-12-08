@@ -1,0 +1,49 @@
+{
+ "method": "Pooled Spearman/Pearson over per-sequence means (59 sequences per variant), same aggregation and Spearman definition as analysis_v2.py; the R-B lower draw 2 cell is excluded because its per-position file is byte-identical to R-B lower, so including it double-counts that variant.",
+ "cells_included": [
+  "ra-lower",
+  "ra-upper",
+  "rb-lower",
+  "rb-upper",
+  "ra-lower-d2"
+ ],
+ "cells_excluded": [
+  "rb-lower-d2 (byte-identical to rb-lower)"
+ ],
+ "n_points": 295,
+ "spearman_kl_flip": 0.8184962364693245,
+ "pearson_kl_flip": 0.83457203990548,
+ "spearman_dlnppl_flip": 0.8094520998219161,
+ "pearson_dlnppl_flip": 0.8299564472541315,
+ "per_cell": {
+  "ra-lower": {
+   "spearman_kl_flip": 0.629286448811583,
+   "spearman_dlnppl_flip": 0.593708932867901
+  },
+  "ra-upper": {
+   "spearman_kl_flip": 0.5975913080436267,
+   "spearman_dlnppl_flip": 0.5772750159587898
+  },
+  "rb-lower": {
+   "spearman_kl_flip": 0.45963372593907453,
+   "spearman_dlnppl_flip": 0.45492688012580706
+  },
+  "rb-upper": {
+   "spearman_kl_flip": 0.436761628084419,
+   "spearman_dlnppl_flip": 0.3540425091303112
+  },
+  "ra-lower-d2": {
+   "spearman_kl_flip": 0.6180154926516549,
+   "spearman_dlnppl_flip": 0.5791374014007468
+  }
+ },
+ "filed_6_variant_values_for_comparison": {
+  "n_points": 354,
+  "spearman_kl_flip": 0.7783167559940698,
+  "pearson_kl_flip": 0.8216634571501652,
+  "spearman_dlnppl_flip": 0.7682893524129267,
+  "pearson_dlnppl_flip": 0.8164989734769845
+ },
+ "inputs_verified_against": "manuscript/rebuild/reproduction/inputs/SHA256SUMS",
+ "filed_values_compared_against": "kaggle-pilot/execution/analysis-v2-output.json"
+}

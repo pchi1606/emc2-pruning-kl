@@ -1,0 +1,204 @@
+% References for the Step 6 manuscript.
+% Every field below is taken from the filed Step 1 sweep table, the
+% Step 1 provenance table (kaggle-pilot/execution/), or PLAN-v11.
+% Where the record gives only a surname ("Dutta et al. 2024") or only a
+% method name, the entry carries exactly that and nothing more; fields
+% the record does not establish are omitted, never filled from memory.
+% Works the sweep lists by title only (FinerCut; NIRVANA; the 2024
+% compression-evaluation study, arXiv:2409.11233) are named in the text
+% by title, without a bib entry. CoCurve and Greedy Output Approximation
+% were named the same way until fix loop 9, which adds both entries.
+% Fix loop 8 (2026-12-06) completes eleven author fields from the primary
+% listings, verified that day: Dutta (arXiv:2407.09141), Sun/Wanda
+% (arXiv:2306.11695), An/FLAP (arXiv:2312.11983), Wang/GISP
+% (arXiv:2510.18030), He/PASER (arXiv:2502.12594), Hao/PASER-NLL
+% (Research Square DOI 10.21203/rs.3.rs-10647846/v1), He/hierarchies
+% (arXiv:2603.24652), Xiong/D2Prune (arXiv:2601.09176), Muralidharan/Minitron
+% (arXiv:2408.11796, v1 form), Jiang/RECAL (arXiv:2610.11332), Ali/multi
+% (arXiv:2607.22583). Notes: FLAP's third author is Tao Yu on the arXiv
+% listing (one secondary index reads Changyuan Yu; the arXiv listing
+% governs). Minitron is completed on its v1 NeurIPS 2024 form (9 authors);
+% the arXiv ID's current listing retitles the paper and lists 22 authors,
+% which does not match the entry's cited form. Greedy Output Approximation
+% is named in the text by its full title; CoCurve is named by its short
+% title "CoCurve" (its full title carries hyphens that cannot print in
+% body prose; the entry below carries the v2 title "Cross-Module
+% Co-Pruning Curvature for Structured LLM Pruning", dropping the v1
+% "Training-Free" qualifier).
+% Fix loop 9 (2026-12-06) adds References entries for CoCurve
+% (arXiv:2607.17568, v2 25 Sep 2026, 9 authors) and Greedy Output
+% Approximation (arXiv:2407.19126, submitted 26 Jul 2024), both verified
+% against their arXiv listings that day; the sweep's "30 Jul 2024" date
+% for the Greedy paper is not retained (the arXiv v1 date governs).
+% It also completes the Thrash author initials (arXiv:2609.35579) and
+% restores the NIRVANA: prefix to the NIRVANA title (arXiv:2509.14230).
+% Fix loop 12 (2026-12-06) completes Men/ShortGPT to all nine authors
+% (ACL Anthology 2025.findings-acl.1035, verified that day); Wang/GISP
+% is the ACL 2026 venue version (2026.acl-long.1653, pp. 35720-35739,
+% verified against the ACL Anthology that day), arXiv ID kept in a note;
+% Thrash and Felicio journal fields read arXiv:ID, no preprint prefix.
+% filed title (the method name); its paper title is "Eliminating the
+% Teacher Model: Uncertainty-Driven Data Selection for Resource-Constrained
+% Recovery of Pruned Large Language Models".
+% Fix loop 5 (2026-12-06) completes four author fields from the primary
+% listings, verified that day: FinerCut (arXiv:2405.18218) and NIRVANA
+% (arXiv:2509.14230) from their arXiv listings, Men (arXiv:2403.03853)
+% initials from its arXiv listing, GDPruner from its NeurIPS 2026
+% listing. No arXiv ID exists for GDPruner in the filed record or on
+% the NeurIPS listing, so none is added; the venue is its identifier.
+
+@inproceedings{dutta2024,
+  author    = {Dutta, Abhinav and Krishnan, Sanjeev and Kwatra, Nipun and Ramjee, Ramachandran},
+  title     = {Accuracy Is Not All You Need},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2024},
+  note      = {arXiv:2407.09141},
+}
+
+@misc{sun2024wanda,
+  author       = {Sun, Mingjie and Liu, Zhuang and Bair, Anna and Kolter, J. Zico},
+  title        = {Wanda},
+  year         = {2024},
+  howpublished = {arXiv:2306.11695},
+}
+
+@inproceedings{an2024flap,
+  author    = {An, Yongqi and Zhao, Xu and Yu, Tao and Tang, Ming and Wang, Jinqiao},
+  title     = {Fluctuation-based Adaptive Structured Pruning for Large Language Models},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year      = {2024},
+  note      = {arXiv:2312.11983},
+}
+
+@inproceedings{men2024shortgpt,
+  author    = {Men, Xin and Xu, Mingyu and Zhang, Qingyu and Wang, Bingning and Lin, Hongyu and Yuan, Qianhao and Lu, Yaojie and Han, Xianpei and Chen, Weipeng},
+  title     = {{ShortGPT}},
+  booktitle = {Findings of the Association for Computational Linguistics: ACL 2025},
+  pages     = {20192--20204},
+  year      = {2025},
+  note      = {arXiv:2403.03853. Year 2025 is the Findings publication year; the preprint appeared in 2024},
+}
+
+@misc{finercut2024,
+  author       = {Zhang, Yang and Li, Yawei and Wang, Xinpeng and Shen, Qianli and Plank, Barbara and Bischl, Bernd and Rezaei, Mina and Kawaguchi, Kenji},
+  title        = {FinerCut: Finer-grained Interpretable Layer Pruning for Large Language Models},
+  year         = {2024},
+  howpublished = {arXiv:2405.18218},
+}
+
+@misc{nirvana2025,
+  author       = {Ai, Mengting and Wei, Tianxin and Chen, Sirui and He, Jingrui},
+  title        = {NIRVANA: Structured Pruning Reimagined for Large Language Model Compression},
+  year         = {2025},
+  howpublished = {arXiv:2509.14230},
+  note         = {COLM 2026},
+}
+
+@misc{evalstudy2024,
+  author       = {Khanal, Bishwash and Capone, Jeffery M.},
+  title        = {Evaluating the Impact of Compression Techniques on Task-Specific Performance of Large Language Models},
+  year         = {2024},
+  howpublished = {arXiv:2409.11233},
+}
+
+@inproceedings{wang2025gisp,
+  author    = {Wang, Ziyan and Diao, Enmao and Le, Qi and Wang, Pu and Lee, Minwoo and Yeh, Shu-ping and Stupachenko, Evgeny and Feng, Hao and Yang, Li},
+  title     = {From Local to Global: Revisiting Structured Pruning Paradigms for Large Language Models},
+  booktitle = {Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages     = {35720--35739},
+  year      = {2026},
+  note      = {arXiv:2510.18030},
+}
+
+@article{felicio2026,
+  author  = {Felicio, Beatriz Almeida},
+  title   = {How Divergence Becomes Decision Flips in Compressed Language Models},
+  journal = {arXiv:2610.00694},
+  year    = {2026},
+}
+
+@inproceedings{he2025paser,
+  author    = {He, Bowei and Yin, Lihao and Zhen, Hui-Ling and Zhang, Xiaokun and Yuan, Mingxuan and Ma, Chen},
+  title     = {{PASER}},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2026},
+  note      = {arXiv:2502.12594},
+}
+
+@inproceedings{huang2026gdpruner,
+  author    = {Huang, Zhiqi and Kim, Heedong and Zhang, Lintong and Lee, Seong-Whan},
+  title     = {Generation-Drift-Guided Block Pruning for Large Language Models},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2026},
+}
+
+@article{hao2026pasernll,
+  author  = {Hao, Xianju and Fang, Xiaozhao and Huang, Yue and Lv, Weijun},
+  title   = {{PASER-NLL}},
+  journal = {Research Square preprint},
+  year    = {2026},
+  note    = {DOI 10.21203/rs.3.rs-10647846/v1},
+}
+
+@misc{he2026hierarchies,
+  author       = {He, Shwai and Sun, Guoheng and Zhang, Haichao and Fu, Yun and Li, Ang},
+  title        = {Demystifying When Pruning Works via Representation Hierarchies},
+  year         = {2026},
+  howpublished = {arXiv:2603.24652},
+}
+
+@misc{xiong2026d2prune,
+  author       = {Xiong, Lang and Liu, Ning and Ren, Ao and Bai, Yuheng and Fang, Haining and Zhang, Binyan and Jiang, Zhe and Tan, Yujuan and Liu, Duo},
+  title        = {{D2Prune}},
+  year         = {2026},
+  howpublished = {arXiv:2601.09176},
+}
+
+@misc{zhang2026scores,
+  author       = {Zhang, Andrew},
+  title        = {When Compression Scores Cannot Decide},
+  year         = {2026},
+  howpublished = {arXiv:2608.02940},
+}
+
+@misc{muralidharan2024minitron,
+  author       = {Muralidharan, Saurav and Sreenivas, Sharath Turuvekere and Joshi, Raviraj and Chochowski, Marcin and Patwary, Mostofa and Shoeybi, Mohammad and Catanzaro, Bryan and Kautz, Jan and Molchanov, Pavlo},
+  title        = {Compact Language Models via Pruning and Knowledge Distillation},
+  year         = {2024},
+  howpublished = {arXiv:2408.11796 (2024 update)},
+}
+
+@misc{jiang2026recal,
+  author       = {Jiang, Houcheng and Zheng, Mao and Song, Mingyang and Zhong, Qiyong and Sun, Jie and Zhang, Tianyu and Fang, Junfeng},
+  title        = {{RECAL}},
+  year         = {2026},
+  howpublished = {arXiv:2610.11332},
+}
+
+@article{thrash2026,
+  author  = {Thrash, Chayne and Chen, Kevin and Kolouri, Soheil},
+  title   = {Output-aware Residual Stream Pruning for Large Language Models},
+  journal = {arXiv:2609.35579},
+  year    = {2026},
+}
+
+@misc{gong2026cocurve,
+  author       = {Gong, Zhiren and Zeng, Zihao and Wang, Tiantong and Wang, Yixin and Anada, Honoka and Wang, Zijie and Xiao, Ming and Yuen, Chau and Lim, Wei Yang Bryan},
+  title        = {CoCurve: Cross-Module Co-Pruning Curvature for Structured LLM Pruning},
+  year         = {2026},
+  howpublished = {arXiv:2607.17568},
+}
+
+@misc{li2024greedy,
+  author       = {Li, Jianwei and Dong, Yijun and Lei, Qi},
+  title        = {Greedy Output Approximation: Towards Efficient Structured Pruning for LLMs Without Retraining},
+  year         = {2024},
+  howpublished = {arXiv:2407.19126},
+}
+
+@misc{ali2026multi,
+  author       = {Ali, Muhammad Junaid and Niar, Smail and Talbi, El-Ghazali},
+  title        = {Multi-Objective Structured Pruning of LLMs for Latency and Model Size Optimization},
+  year         = {2026},
+  howpublished = {arXiv:2607.22583},
+}

@@ -1,0 +1,58 @@
+{
+ "tag": "ra-lower-d2",
+ "recipe": "R-A",
+ "budget": "lower",
+ "draw": 2,
+ "seed": 43,
+ "provenance_decision": "AUTHORS' CODE",
+ "c5_floor": false,
+ "scored_positions": 30149,
+ "attempts": 1,
+ "status": "scored",
+ "prune_s": 26.0,
+ "target_channels": 65536,
+ "achieved_channels_removed": 65548,
+ "achieved_share": 0.188029,
+ "target_share": 0.187995,
+ "achieved_pass": true,
+ "instantiate_s": 125.0,
+ "strict_load": {
+  "missing": 0,
+  "unexpected": 0
+ },
+ "peak_rss_gb": 14.14,
+ "score": {
+  "kl": 1.4684583513435192,
+  "flip_rate": 0.5294039603303592,
+  "dlnppl": 1.4440709617372067,
+  "ntok": 30149,
+  "wall_s": 89.3,
+  "new_tok": 30149,
+  "tok_per_s": 337.6,
+  "peak_vram_gb": 12.44,
+  "peak_rss_gb": 14.14
+ },
+ "ci": {
+  "kl": 1.4684583513435192,
+  "flip_rate": 0.5294039603303592,
+  "dlnppl": 1.4440709617372065,
+  "kl_ci": [
+   1.4176913542907081,
+   1.5155532754797292
+  ],
+  "flip_rate_ci": [
+   0.5174632657799595,
+   0.5417791634880096
+  ],
+  "dlnppl_ci": [
+   1.3910116054283501,
+   1.4982762505867464
+  ],
+  "n_seq": 59,
+  "resamples": 1000,
+  "seed": 23
+ },
+ "perpos_file": "perpos-ra-lower-d2.bin",
+ "perpos_records": 30149,
+ "score_file": "score-ra-lower-d2.jsonl"
+}

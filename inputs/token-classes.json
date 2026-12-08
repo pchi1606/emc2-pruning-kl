@@ -1,0 +1,15 @@
+{
+ "marker": "\u0120",
+ "counts": {
+  "0": 1110,
+  "1": 2194,
+  "2": 57197,
+  "3": 67755
+ },
+ "classes": {
+  "0": "numbers",
+  "1": "punctuation",
+  "2": "word-initial",
+  "3": "word-continuation"
+ }
+}

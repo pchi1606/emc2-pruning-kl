@@ -1,0 +1,44 @@
+{
+ "tag": "noise",
+ "recipe": "control",
+ "status": "scored",
+ "scored_positions": 30149,
+ "kind": "noise",
+ "dose": 0.01,
+ "seed": 99,
+ "note": "Step 2's noise construction replicated exactly (exec_steps0_2.py), at the dose its escalation selected, scored on the full corpus (PLAN-v12 section C).",
+ "score": {
+  "kl": 0.028408526856292953,
+  "flip_rate": 0.07927294437626456,
+  "dlnppl": 0.025419193538465973,
+  "ntok": 30149,
+  "wall_s": 104.8,
+  "new_tok": 30149,
+  "tok_per_s": 287.8,
+  "peak_vram_gb": 13.65,
+  "peak_rss_gb": 14.14
+ },
+ "ci": {
+  "kl": 0.028408526856292953,
+  "flip_rate": 0.07927294437626456,
+  "dlnppl": 0.025419193538465976,
+  "kl_ci": [
+   0.026887152839795904,
+   0.03000004847190713
+  ],
+  "flip_rate_ci": [
+   0.07559123022322466,
+   0.08298782712527779
+  ],
+  "dlnppl_ci": [
+   0.02189741743560292,
+   0.028879160246661952
+  ],
+  "n_seq": 59,
+  "resamples": 1000,
+  "seed": 23
+ },
+ "perpos_file": "perpos-noise.bin",
+ "perpos_records": 30149,
+ "score_file": "score-noise.jsonl"
+}

@@ -1,0 +1,58 @@
+{
+ "tag": "ra-upper",
+ "recipe": "R-A",
+ "budget": "upper",
+ "draw": 1,
+ "seed": 17,
+ "provenance_decision": "AUTHORS' CODE",
+ "c5_floor": false,
+ "scored_positions": 30149,
+ "attempts": 1,
+ "status": "scored",
+ "prune_s": 31.0,
+ "target_channels": 87381,
+ "achieved_channels_removed": 87388,
+ "achieved_share": 0.250679,
+ "target_share": 0.250659,
+ "achieved_pass": true,
+ "instantiate_s": 119.7,
+ "strict_load": {
+  "missing": 0,
+  "unexpected": 0
+ },
+ "peak_rss_gb": 13.96,
+ "score": {
+  "kl": 1.871862519870386,
+  "flip_rate": 0.585558393313211,
+  "dlnppl": 1.8505635830121532,
+  "ntok": 30149,
+  "wall_s": 93.5,
+  "new_tok": 30149,
+  "tok_per_s": 322.3,
+  "peak_vram_gb": 12.06,
+  "peak_rss_gb": 13.96
+ },
+ "ci": {
+  "kl": 1.871862519870386,
+  "flip_rate": 0.585558393313211,
+  "dlnppl": 1.850563583012153,
+  "kl_ci": [
+   1.8242286651509094,
+   1.9214599485503938
+  ],
+  "flip_rate_ci": [
+   0.5735165345450927,
+   0.5982304554048228
+  ],
+  "dlnppl_ci": [
+   1.7990653127511937,
+   1.9054024288771285
+  ],
+  "n_seq": 59,
+  "resamples": 1000,
+  "seed": 23
+ },
+ "perpos_file": "perpos-ra-upper.bin",
+ "perpos_records": 30149,
+ "score_file": "score-ra-upper.jsonl"
+}

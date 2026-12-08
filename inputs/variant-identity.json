@@ -1,0 +1,42 @@
+{
+ "tag": "identity",
+ "recipe": "control",
+ "status": "scored",
+ "scored_positions": 30149,
+ "kind": "identity",
+ "note": "Dense reference scored against its own fp16 cache on the full corpus (PLAN-v12 section C); its KL is the fp16 rounding floor at full size.",
+ "score": {
+  "kl": 3.415357083241101e-07,
+  "flip_rate": 0.0,
+  "dlnppl": -5.577360956128e-07,
+  "ntok": 30149,
+  "wall_s": 104.1,
+  "new_tok": 30149,
+  "tok_per_s": 289.5,
+  "peak_vram_gb": 7.22,
+  "peak_rss_gb": 14.14
+ },
+ "ci": {
+  "kl": 3.415357083241101e-07,
+  "flip_rate": 0.0,
+  "dlnppl": -5.577360956128e-07,
+  "kl_ci": [
+   -2.5258181948460535e-06,
+   3.2471568042800397e-06
+  ],
+  "flip_rate_ci": [
+   0.0,
+   0.0
+  ],
+  "dlnppl_ci": [
+   -8.342279447313289e-06,
+   7.930835201426159e-06
+  ],
+  "n_seq": 59,
+  "resamples": 1000,
+  "seed": 23
+ },
+ "perpos_file": "perpos-identity.bin",
+ "perpos_records": 30149,
+ "score_file": "score-identity.jsonl"
+}

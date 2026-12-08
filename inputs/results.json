@@ -1,0 +1,657 @@
+{
+ "load": {
+  "wall_s": 4.1,
+  "params": 3212749824,
+  "snapshot": "/root/.cache/huggingface/hub/models--unsloth--Llama-3.2-3B/snapshots/d4446454d87d51aa42e1fb174f25acc5f8762331",
+  "peak_vram_gb": 6.43,
+  "peak_rss_gb": 6.21
+ },
+ "step3_disk": {
+  "free_gb": 20.93,
+  "limit_80pct_gb": 16.74,
+  "projected_peak_gb": 14.28,
+  "branch": "primary",
+  "scored_sequences": 59,
+  "manifest_sequences": 59,
+  "pass": true
+ },
+ "step3": {
+  "passes": {
+   "R-B-draw1": {
+    "file": "calib-r-b-draw1.pt",
+    "resumed": false,
+    "tokens": 65536,
+    "wall_s": 200.2,
+    "tok_per_s": 327.4,
+    "peak_vram_gb": 6.73,
+    "peak_rss_gb": 6.21
+   },
+   "R-A-draw1": {
+    "file": "calib-r-a-draw1.pt",
+    "resumed": false,
+    "tokens": 65536,
+    "wall_s": 206.8,
+    "tok_per_s": 316.9,
+    "peak_vram_gb": 6.73,
+    "peak_rss_gb": 6.21
+   },
+   "R-A-draw2": {
+    "file": "calib-r-a-draw2.pt",
+    "resumed": false,
+    "tokens": 65536,
+    "wall_s": 205.8,
+    "tok_per_s": 318.4,
+    "peak_vram_gb": 6.73,
+    "peak_rss_gb": 6.21
+   },
+   "R-B-draw2": {
+    "file": "calib-r-b-draw2.pt",
+    "resumed": false,
+    "tokens": 65536,
+    "wall_s": 204.0,
+    "tok_per_s": 321.3,
+    "peak_vram_gb": 6.73,
+    "peak_rss_gb": 6.21
+   }
+  },
+  "ra_achieved": {
+   "draw1": {
+    "lower": {
+     "channels_removed": 65548,
+     "share": 0.188029,
+     "target_channels": 65536
+    },
+    "upper": {
+     "channels_removed": 87388,
+     "share": 0.250679,
+     "target_channels": 87381
+    }
+   },
+   "draw2": {
+    "lower": {
+     "channels_removed": 65548,
+     "share": 0.188029,
+     "target_channels": 65536
+    },
+    "upper": {
+     "channels_removed": 87388,
+     "share": 0.250679,
+     "target_channels": 87381
+    }
+   }
+  },
+  "rb_rankings": {
+   "draw1": [
+    22,
+    23,
+    21,
+    20,
+    24,
+    25,
+    18,
+    26,
+    19,
+    17,
+    16,
+    15,
+    12,
+    10,
+    14,
+    13,
+    9,
+    8,
+    11,
+    3,
+    7,
+    6,
+    2,
+    4,
+    5,
+    1,
+    27,
+    0
+   ],
+   "draw2": [
+    22,
+    23,
+    21,
+    24,
+    20,
+    25,
+    18,
+    26,
+    19,
+    17,
+    16,
+    15,
+    12,
+    10,
+    14,
+    13,
+    9,
+    8,
+    11,
+    3,
+    7,
+    6,
+    2,
+    4,
+    5,
+    1,
+    27,
+    0
+   ]
+  },
+  "s1b_consistency": {
+   "ra_achieved_match": true,
+   "rb_rankings_match": true
+  }
+ },
+ "cache_verify": {
+  "rebuilt_mean_nll": 2.336028,
+  "step0_mean_nll": 2.336028,
+  "delta_nats": 0.0,
+  "tolerance_nats": 0.01,
+  "basis": "full-corpus",
+  "rebuilt_dense_ppl": 10.3401,
+  "step0_dense_ppl": 10.3401,
+  "cache_wall_s": 100.3,
+  "positions": 30149,
+  "pass": true,
+  "attempts": 1
+ },
+ "refcache_s1c": {
+  "new_tok": 30149,
+  "wall_s": 100.3,
+  "tok_per_s": 300.6,
+  "mean_nll": 2.336028,
+  "dense_ppl": 10.3401,
+  "positions": 30149,
+  "peak_vram_gb": 7.09,
+  "peak_rss_gb": 6.21
+ },
+ "variants": {
+  "ra-lower": {
+   "tag": "ra-lower",
+   "recipe": "R-A",
+   "budget": "lower",
+   "draw": 1,
+   "seed": 17,
+   "provenance_decision": "AUTHORS' CODE",
+   "c5_floor": false,
+   "scored_positions": 30149,
+   "attempts": 1,
+   "status": "scored",
+   "prune_s": 32.5,
+   "target_channels": 65536,
+   "achieved_channels_removed": 65548,
+   "achieved_share": 0.188029,
+   "target_share": 0.187995,
+   "achieved_pass": true,
+   "instantiate_s": 128.3,
+   "strict_load": {
+    "missing": 0,
+    "unexpected": 0
+   },
+   "peak_rss_gb": 13.96,
+   "score": {
+    "kl": 1.4697985226030377,
+    "flip_rate": 0.5300673322498258,
+    "dlnppl": 1.4467931056149967,
+    "ntok": 30149,
+    "wall_s": 101.1,
+    "new_tok": 30149,
+    "tok_per_s": 298.3,
+    "peak_vram_gb": 12.44,
+    "peak_rss_gb": 13.96
+   },
+   "ci": {
+    "kl": 1.4697985226030377,
+    "flip_rate": 0.5300673322498258,
+    "dlnppl": 1.4467931056149963,
+    "kl_ci": [
+     1.4181235665575007,
+     1.5206315223326663
+    ],
+    "flip_rate_ci": [
+     0.5178612889316395,
+     0.5424732163587515
+    ],
+    "dlnppl_ci": [
+     1.3919539577399738,
+     1.5035098573280499
+    ],
+    "n_seq": 59,
+    "resamples": 1000,
+    "seed": 23
+   },
+   "perpos_file": "perpos-ra-lower.bin",
+   "perpos_records": 30149,
+   "score_file": "score-ra-lower.jsonl"
+  },
+  "ra-upper": {
+   "tag": "ra-upper",
+   "recipe": "R-A",
+   "budget": "upper",
+   "draw": 1,
+   "seed": 17,
+   "provenance_decision": "AUTHORS' CODE",
+   "c5_floor": false,
+   "scored_positions": 30149,
+   "attempts": 1,
+   "status": "scored",
+   "prune_s": 31.0,
+   "target_channels": 87381,
+   "achieved_channels_removed": 87388,
+   "achieved_share": 0.250679,
+   "target_share": 0.250659,
+   "achieved_pass": true,
+   "instantiate_s": 119.7,
+   "strict_load": {
+    "missing": 0,
+    "unexpected": 0
+   },
+   "peak_rss_gb": 13.96,
+   "score": {
+    "kl": 1.871862519870386,
+    "flip_rate": 0.585558393313211,
+    "dlnppl": 1.8505635830121532,
+    "ntok": 30149,
+    "wall_s": 93.5,
+    "new_tok": 30149,
+    "tok_per_s": 322.3,
+    "peak_vram_gb": 12.06,
+    "peak_rss_gb": 13.96
+   },
+   "ci": {
+    "kl": 1.871862519870386,
+    "flip_rate": 0.585558393313211,
+    "dlnppl": 1.850563583012153,
+    "kl_ci": [
+     1.8242286651509094,
+     1.9214599485503938
+    ],
+    "flip_rate_ci": [
+     0.5735165345450927,
+     0.5982304554048228
+    ],
+    "dlnppl_ci": [
+     1.7990653127511937,
+     1.9054024288771285
+    ],
+    "n_seq": 59,
+    "resamples": 1000,
+    "seed": 23
+   },
+   "perpos_file": "perpos-ra-upper.bin",
+   "perpos_records": 30149,
+   "score_file": "score-ra-upper.jsonl"
+  },
+  "rb-lower": {
+   "tag": "rb-lower",
+   "recipe": "R-B",
+   "budget": "lower",
+   "draw": 1,
+   "seed": 17,
+   "provenance_decision": "AUTHORS' CODE",
+   "c5_floor": false,
+   "scored_positions": 30149,
+   "attempts": 1,
+   "status": "scored",
+   "prune_s": 1.5,
+   "target_blocks": 6,
+   "blocks_removed": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25
+   ],
+   "achieved_blocks_removed": 6,
+   "achieved_pass": true,
+   "instantiate_s": 126.9,
+   "strict_load": {
+    "missing": 0,
+    "unexpected": 0
+   },
+   "peak_rss_gb": 14.14,
+   "spot_check": {
+    "checked": true,
+    "pruned_layer": 20,
+    "dense_layer": 26,
+    "tensors_compared": 9,
+    "pass": true
+   },
+   "score": {
+    "kl": 1.9866186280705893,
+    "flip_rate": 0.5639656373345716,
+    "dlnppl": 1.9853245639228485,
+    "ntok": 30149,
+    "wall_s": 86.9,
+    "new_tok": 30149,
+    "tok_per_s": 346.8,
+    "peak_vram_gb": 12.44,
+    "peak_rss_gb": 14.14
+   },
+   "ci": {
+    "kl": 1.9866186280705893,
+    "flip_rate": 0.5639656373345716,
+    "dlnppl": 1.9853245639228485,
+    "kl_ci": [
+     1.8589974724604694,
+     2.1335211195128525
+    ],
+    "flip_rate_ci": [
+     0.5517546187269893,
+     0.5768682211681979
+    ],
+    "dlnppl_ci": [
+     1.8614972720474676,
+     2.1308580226544547
+    ],
+    "n_seq": 59,
+    "resamples": 1000,
+    "seed": 23
+   },
+   "perpos_file": "perpos-rb-lower.bin",
+   "perpos_records": 30149,
+   "score_file": "score-rb-lower.jsonl"
+  },
+  "rb-upper": {
+   "tag": "rb-upper",
+   "recipe": "R-B",
+   "budget": "upper",
+   "draw": 1,
+   "seed": 17,
+   "provenance_decision": "AUTHORS' CODE",
+   "c5_floor": false,
+   "scored_positions": 30149,
+   "attempts": 1,
+   "status": "scored",
+   "prune_s": 1.5,
+   "target_blocks": 8,
+   "blocks_removed": [
+    18,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+   ],
+   "achieved_blocks_removed": 8,
+   "achieved_pass": true,
+   "instantiate_s": 118.0,
+   "strict_load": {
+    "missing": 0,
+    "unexpected": 0
+   },
+   "peak_rss_gb": 14.14,
+   "spot_check": {
+    "checked": true,
+    "pruned_layer": 18,
+    "dense_layer": 19,
+    "tensors_compared": 9,
+    "pass": true
+   },
+   "score": {
+    "kl": 2.9561693533850235,
+    "flip_rate": 0.6727254635311287,
+    "dlnppl": 2.9416131797076153,
+    "ntok": 30149,
+    "wall_s": 81.0,
+    "new_tok": 30149,
+    "tok_per_s": 372.2,
+    "peak_vram_gb": 12.04,
+    "peak_rss_gb": 14.14
+   },
+   "ci": {
+    "kl": 2.9561693533850235,
+    "flip_rate": 0.6727254635311287,
+    "dlnppl": 2.941613179707615,
+    "kl_ci": [
+     2.887335787765572,
+     3.026030493960886
+    ],
+    "flip_rate_ci": [
+     0.664894358021825,
+     0.6799918736939865
+    ],
+    "dlnppl_ci": [
+     2.875158736741287,
+     3.010127101911985
+    ],
+    "n_seq": 59,
+    "resamples": 1000,
+    "seed": 23
+   },
+   "perpos_file": "perpos-rb-upper.bin",
+   "perpos_records": 30149,
+   "score_file": "score-rb-upper.jsonl"
+  },
+  "ra-lower-d2": {
+   "tag": "ra-lower-d2",
+   "recipe": "R-A",
+   "budget": "lower",
+   "draw": 2,
+   "seed": 43,
+   "provenance_decision": "AUTHORS' CODE",
+   "c5_floor": false,
+   "scored_positions": 30149,
+   "attempts": 1,
+   "status": "scored",
+   "prune_s": 26.0,
+   "target_channels": 65536,
+   "achieved_channels_removed": 65548,
+   "achieved_share": 0.188029,
+   "target_share": 0.187995,
+   "achieved_pass": true,
+   "instantiate_s": 125.0,
+   "strict_load": {
+    "missing": 0,
+    "unexpected": 0
+   },
+   "peak_rss_gb": 14.14,
+   "score": {
+    "kl": 1.4684583513435192,
+    "flip_rate": 0.5294039603303592,
+    "dlnppl": 1.4440709617372067,
+    "ntok": 30149,
+    "wall_s": 89.3,
+    "new_tok": 30149,
+    "tok_per_s": 337.6,
+    "peak_vram_gb": 12.44,
+    "peak_rss_gb": 14.14
+   },
+   "ci": {
+    "kl": 1.4684583513435192,
+    "flip_rate": 0.5294039603303592,
+    "dlnppl": 1.4440709617372065,
+    "kl_ci": [
+     1.4176913542907081,
+     1.5155532754797292
+    ],
+    "flip_rate_ci": [
+     0.5174632657799595,
+     0.5417791634880096
+    ],
+    "dlnppl_ci": [
+     1.3910116054283501,
+     1.4982762505867464
+    ],
+    "n_seq": 59,
+    "resamples": 1000,
+    "seed": 23
+   },
+   "perpos_file": "perpos-ra-lower-d2.bin",
+   "perpos_records": 30149,
+   "score_file": "score-ra-lower-d2.jsonl"
+  },
+  "rb-lower-d2": {
+   "tag": "rb-lower-d2",
+   "recipe": "R-B",
+   "budget": "lower",
+   "draw": 2,
+   "seed": 43,
+   "provenance_decision": "AUTHORS' CODE",
+   "c5_floor": false,
+   "scored_positions": 30149,
+   "attempts": 1,
+   "status": "scored",
+   "prune_s": 1.5,
+   "target_blocks": 6,
+   "blocks_removed": [
+    20,
+    21,
+    22,
+    23,
+    24,
+    25
+   ],
+   "achieved_blocks_removed": 6,
+   "achieved_pass": true,
+   "instantiate_s": 126.1,
+   "strict_load": {
+    "missing": 0,
+    "unexpected": 0
+   },
+   "peak_rss_gb": 14.14,
+   "spot_check": {
+    "checked": true,
+    "pruned_layer": 20,
+    "dense_layer": 26,
+    "tensors_compared": 9,
+    "pass": true
+   },
+   "score": {
+    "kl": 1.9866186280705893,
+    "flip_rate": 0.5639656373345716,
+    "dlnppl": 1.9853245639228485,
+    "ntok": 30149,
+    "wall_s": 86.9,
+    "new_tok": 30149,
+    "tok_per_s": 346.8,
+    "peak_vram_gb": 12.44,
+    "peak_rss_gb": 14.14
+   },
+   "ci": {
+    "kl": 1.9866186280705893,
+    "flip_rate": 0.5639656373345716,
+    "dlnppl": 1.9853245639228485,
+    "kl_ci": [
+     1.8589974724604694,
+     2.1335211195128525
+    ],
+    "flip_rate_ci": [
+     0.5517546187269893,
+     0.5768682211681979
+    ],
+    "dlnppl_ci": [
+     1.8614972720474676,
+     2.1308580226544547
+    ],
+    "n_seq": 59,
+    "resamples": 1000,
+    "seed": 23
+   },
+   "perpos_file": "perpos-rb-lower-d2.bin",
+   "perpos_records": 30149,
+   "score_file": "score-rb-lower-d2.jsonl"
+  },
+  "identity": {
+   "tag": "identity",
+   "recipe": "control",
+   "status": "scored",
+   "scored_positions": 30149,
+   "kind": "identity",
+   "note": "Dense reference scored against its own fp16 cache on the full corpus (PLAN-v12 section C); its KL is the fp16 rounding floor at full size.",
+   "score": {
+    "kl": 3.415357083241101e-07,
+    "flip_rate": 0.0,
+    "dlnppl": -5.577360956128e-07,
+    "ntok": 30149,
+    "wall_s": 104.1,
+    "new_tok": 30149,
+    "tok_per_s": 289.5,
+    "peak_vram_gb": 7.22,
+    "peak_rss_gb": 14.14
+   },
+   "ci": {
+    "kl": 3.415357083241101e-07,
+    "flip_rate": 0.0,
+    "dlnppl": -5.577360956128e-07,
+    "kl_ci": [
+     -2.5258181948460535e-06,
+     3.2471568042800397e-06
+    ],
+    "flip_rate_ci": [
+     0.0,
+     0.0
+    ],
+    "dlnppl_ci": [
+     -8.342279447313289e-06,
+     7.930835201426159e-06
+    ],
+    "n_seq": 59,
+    "resamples": 1000,
+    "seed": 23
+   },
+   "perpos_file": "perpos-identity.bin",
+   "perpos_records": 30149,
+   "score_file": "score-identity.jsonl"
+  },
+  "noise": {
+   "tag": "noise",
+   "recipe": "control",
+   "status": "scored",
+   "scored_positions": 30149,
+   "kind": "noise",
+   "dose": 0.01,
+   "seed": 99,
+   "note": "Step 2's noise construction replicated exactly (exec_steps0_2.py), at the dose its escalation selected, scored on the full corpus (PLAN-v12 section C).",
+   "score": {
+    "kl": 0.028408526856292953,
+    "flip_rate": 0.07927294437626456,
+    "dlnppl": 0.025419193538465973,
+    "ntok": 30149,
+    "wall_s": 104.8,
+    "new_tok": 30149,
+    "tok_per_s": 287.8,
+    "peak_vram_gb": 13.65,
+    "peak_rss_gb": 14.14
+   },
+   "ci": {
+    "kl": 0.028408526856292953,
+    "flip_rate": 0.07927294437626456,
+    "dlnppl": 0.025419193538465976,
+    "kl_ci": [
+     0.026887152839795904,
+     0.03000004847190713
+    ],
+    "flip_rate_ci": [
+     0.07559123022322466,
+     0.08298782712527779
+    ],
+    "dlnppl_ci": [
+     0.02189741743560292,
+     0.028879160246661952
+    ],
+    "n_seq": 59,
+    "resamples": 1000,
+    "seed": 23
+   },
+   "perpos_file": "perpos-noise.bin",
+   "perpos_records": 30149,
+   "score_file": "score-noise.jsonl"
+  }
+ },
+ "step4": {
+  "variants_scored": 8,
+  "variants_not_run": 0,
+  "cells_total": 8,
+  "cache_verify_pass": true,
+  "pass": true
+ }
+}
