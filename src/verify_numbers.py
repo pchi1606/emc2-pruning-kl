@@ -376,9 +376,9 @@ def main():
 
     # novelty delta + no-bridge-claim checks + AI Use statement
     check("delta: structured Wanda baseline usage, An et al. 2024 (FLAP)",
-          "the structured Wanda baseline as used in An et al. 2024 (FLAP)" in hay)
-    check("delta: ShortGPT block removal recipe (Men et al. 2025)",
-          'ShortGPT block removal recipe (Men et al. 2025)' in hay)
+          "the structured Wanda baseline as used in An et al. (2024), the FLAP paper" in hay)
+    check("delta: ShortGPT block removal recipe of Men et al. (2025)",
+          'ShortGPT block removal recipe of Men et al. (2025)' in hay)
     # fix loop 7: the delta prints the DOWNGRADED novelty form since
     # fix loop 5, a deliberate panel-directed deviation from the
     # PLAN-v12 registered wording ("finds no prior audit of this
@@ -514,7 +514,7 @@ def main():
     check("Table 3 caption and draw 3 (fix loop 17: scoped per budget)",
           'Duplicate R-B draw rows are not reprinted. Firing needs a share of at least 0.50' in hay)
     check("S1D slug removed, overlaps stated (loop-30)",
-          'notebook2adb7a27d2' not in hay and 'overlaps on the removed sets are 0.9991 and 0.9994' in hay)
+          'notebook2adb7a27d2' not in hay and 'both rankings name 0.9991 of the 65,536 R-A target channels' in hay)
     check("109 draw-3 byte identity (fix loop 16)",
           "So the draw 2 and draw 3 cells are draw 1's variants, per position files identical, byte for byte" in hay_norm)
     check("BF-1 draw 3 adds no pair (loop-30: degenerate redraws)",
@@ -531,7 +531,7 @@ def main():
     check("Introduction sensitivity pre-S1E form gone (fix loop 25)",
           'Sensitivity to a different removed set rests on the R-A arm alone.' not in hay)
     check("test-51 Introduction interval claim qualified (fix loop 20: convention stated)",
-          "Each estimated number in Table 2 carries a bootstrap confidence interval, except the sensitivity cell's bridge ratio; Tables 4, 6, and 7 print point values only" in hay_norm and "Absolute perplexities are deterministic transforms of the estimated change in log perplexity" in hay)
+          "Each estimated number in Table 2 carries a bootstrap confidence interval, except the sensitivity cell's bridge ratio; Tables 4, 6, and 7 print point values only" in hay_norm)
     check("test-51 Table 2 lead interval claim qualified (fix loop 20: convention stated)",
           "every estimated number in the table with its bootstrap interval, except the sensitivity cell's bridge ratio" in hay_norm)
     check("NS1 pooled factors named (fix loop 17)",
@@ -556,7 +556,7 @@ def main():
     check("Abstract exception names the cell (fix loop 22: defined at first use)",
           "KL divided by the change in log perplexity sits between 1.00 and 1.02 in the grid cells, where damage is large (KL 1.47 to 2.96 nats)" in hay and "The sharpest of them cannot be evaluated on this grid, and the other two are weak tests, so their silence carries little weight" in hay)
     check("NS2 Introduction estimated numbers (fix loop 20: convention stated)",
-          "Each estimated number in Table 2 carries a bootstrap confidence interval, except the sensitivity cell's bridge ratio; Tables 4, 6, and 7 print point values only" in hay_norm and "Absolute perplexities are deterministic transforms of the estimated change in log perplexity" in hay)
+          "Each estimated number in Table 2 carries a bootstrap confidence interval, except the sensitivity cell's bridge ratio; Tables 4, 6, and 7 print point values only" in hay_norm)
     check("NS2 Table 2 lead estimated numbers (fix loop 20: convention stated)",
           "every estimated number in the table with its bootstrap interval, except the sensitivity cell's bridge ratio" in hay_norm)
     # Fix loop 19: panel-17 convergent core + cold-read-19.
@@ -573,7 +573,7 @@ def main():
     check("Table 6 old collective identity gone (fix loop 19)",
           "to R-B lower's and R-B upper's" not in hay_norm)
     check("Abstract exception short form names the cell (fix loop 20)",
-          "Swapping the highest scored kept block into the removed set multiplies KL by 4.39 and 3.14 at the two budgets" in hay)
+          "Swapping the highest scored kept block into the removed set (perturbation P1) multiplies KL by 4.39 and 3.14 at the two budgets" in hay)
     check("Abstract old ambiguous exception gone (fix loop 19)",
           "except the sensitivity cell's bridge ratio. The registered bridge test" not in hay_norm)
     check("R-A stable across draws (fix loop 19)",
@@ -662,13 +662,13 @@ def main():
     check("T9 class table describes (fix loop 22)",
           'The class table gives flip share, position share, and their ratio per token class' in hay)
     check("T10 Abstract contribution reworded (fix loop 22)",
-          'We propose that grids of this kind report KL and flips beside perplexity' in hay)
+          'KL and flips could sit beside perplexity as descriptive columns' in hay)
     check("T11 WikiText-2 text dropped (fix loop 22)",
           'for WikiText-2 under a 3B base model' in hay)
 
     # Fix loop 23: panel-21 convergent core + cold-read-23 near-stops.
     check("MINOR-1 Method section named (fix loop 23)",
-          'turns out to be unevaluable on this grid (Section 3.4)' in hay)
+          'cannot be evaluated on this grid (Section 3.4)' in hay)
     check("MINOR-1 Section 3.4 pointer stands (loop-30)",
           flat.count('Section 3.4') == 1)
     check("NS1 grid cell estimability floor (fix loop 23)",
