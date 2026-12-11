@@ -2,7 +2,7 @@
 
 One command reproduces every printed number of the rebuilt manuscript
 (`manuscript/main.pdf`, PDF sha256
-`aa1d23c9757846010a5a74879f4b0d4139793bb9ef59b03ebff049fb992095e1`)
+`23a5347419855159bff033acf25e646e920a617d7ae371b5ce1a6a637f6586c7`)
 from the retained per position records, on CPU, with no network and
 no GPU. Test 24 cure (PLAN-v11 had no package step). Released as the
 public repository https://github.com/pchi1606/emc2-pruning-kl (the

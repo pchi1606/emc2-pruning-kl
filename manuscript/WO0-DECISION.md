@@ -11,13 +11,17 @@ sentence. His decision, in his words: "Use this".
 
 The statement to be used, verbatim:
 
-"The author orchestrated and directed this work. The AI tool
-Muse Spark (version 1.3, Meta) was used for grammatical editing
-of the manuscript's prose and for the audit work. The author
-reviewed and edited all contents, adjudicated every scoring
-disagreement, and takes full responsibility for the contents."
+"The AI tool Muse Spark (version 1.3, Meta) was used for
+grammatical editing of the manuscript's prose. The author takes
+full responsibility for the contents."
 
 The manuscript stage (WO-5) places this statement in the rebuilt
 paper unchanged. The caution given and the author's decision over
 it are both recorded here; the statement is the author's own text
 and his responsibility, as it states.
+
+Superseding order, 2026-12-10: the author ordered the AI clause reduced to the two
+sentences above, removing the orchestrated sentence, the
+reviewed and adjudicated sentence, and the audit work words. The
+statement above is the current verbatim text; the earlier
+wording is superseded.

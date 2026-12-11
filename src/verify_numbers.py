@@ -398,7 +398,7 @@ def main():
     check("BF-1 not testable stated", 'not testable on this grid' in hay)
     check("class arm descriptive stated (loop-30 wording)", 'We report the class arm descriptively (Table 4; largest ratio 1.385, so it would not have fired)' in hay)
     wo0 = (MANUSCRIPT / "WO0-DECISION.md").read_text()
-    stmt = re.search(r"The author orchestrated.*?takes full responsibility for the contents\.",
+    stmt = re.search(r"The AI tool Muse Spark.*?takes\s+full responsibility for the contents\.",
                      wo0, re.S).group(0)
     stmt = re.sub(r"\s+", " ", stmt)
     flat_norm = hay.replace("\u2019", "'")
