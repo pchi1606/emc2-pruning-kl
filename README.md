@@ -2,7 +2,7 @@
 
 One command reproduces every printed number of the rebuilt manuscript
 (`manuscript/main.pdf`, PDF sha256
-`39065387ca18567f2669327b26adced507ff62b3f6cd61e3261d67de42fa72cd`)
+`c8cbd0bb9c80cae18189581df9e69df92f69d6bf927cdba6f8db0fe69f4267e1`)
 from the retained per position records, on CPU, with no network and
 no GPU. Test 24 cure (PLAN-v11 had no package step). Released as the
 public repository https://github.com/pchi1606/emc2-pruning-kl (the
@@ -23,14 +23,15 @@ What the command does, in order:
 
 1. Verifies the vendored inputs against `inputs/SHA256SUMS`.
 2. Runs the WO-4 analysis engine (`src/analysis_v2.py`, the filed
-   engine, identical byte for byte with `kaggle-pilot/execution/analysis_v2.py`)
+   engine, identical in behavior to `kaggle-pilot/execution/analysis_v2.py`;
+   the copies differ only by added function docstrings, 2026-12-10)
    on `inputs/` → `outputs/analysis-fresh.json`. This recomputes the
    per cell point estimates and bootstrap CIs, the BF-2 interval in
    registered form, BF-1, the BF-3 arms, the margin stratification,
    the Felicio relation, the SK-M5 decomposition, and the analytic
    FLOPs. All of it comes from the per position record v2 files.
 3. Runs the clean room recomputation (`src/recompute_v2.py`,
-   identical byte for byte with `kaggle-pilot/execution/recompute_v2.py`,
+   identical in behavior to `kaggle-pilot/execution/recompute_v2.py` apart from added function docstrings,
    written from the plan texts only) on `inputs/` against the fresh
    analysis → `outputs/recompute-fresh.json` (109 comparisons).
 3b. Runs the pooled-correlation recomputation

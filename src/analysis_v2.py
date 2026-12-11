@@ -48,6 +48,7 @@ SEED, RES = 23, 1000
 
 
 def load(tag):
+    """Read HARVEST/perpos-{tag}.bin as a structured DT array, asserting that its byte length is a multiple of the record size and its record count is a multiple of SEQ. Return the records reshaped to one row of SEQ positions per sequence."""
     data = (HARVEST / f"perpos-{tag}.bin").read_bytes()
     assert len(data) % DT.itemsize == 0, (tag, len(data))
     arr = np.frombuffer(data, dtype=DT)
@@ -57,6 +58,7 @@ def load(tag):
 
 
 def seq_sums(arr):
+    """Return per-sequence float64 sums over axis 1 of the kl, dnll, flip, and slr fields of arr, keyed as kl, dnll, flips, and slr."""
     return {
         "kl": arr["kl"].astype(np.float64).sum(axis=1),
         "dnll": arr["dnll"].astype(np.float64).sum(axis=1),
@@ -66,16 +68,19 @@ def seq_sums(arr):
 
 
 def boot_idx(n_seq):
+    """Return a RES-by-n_seq array of bootstrap sequence indices drawn from 0 to n_seq - 1 using a PCG64 generator seeded with SEED."""
     rng = np.random.Generator(np.random.PCG64(SEED))
     return rng.integers(0, n_seq, size=(RES, n_seq))
 
 
 def ci(vals):
+    """Return the 2.5th and 97.5th percentiles of vals as a two-element list of floats."""
     lo, hi = np.percentile(vals, [2.5, 97.5])
     return [float(lo), float(hi)]
 
 
 def rankdata(a):
+    """Return one-based ranks of a, assigning tied values the average of the ranks they span."""
     order = np.argsort(a)
     ranks = np.empty(len(a), dtype=np.float64)
     i = 0
@@ -90,11 +95,13 @@ def rankdata(a):
 
 
 def spearman(x, y):
+    """Return the Spearman correlation of x and y as the Pearson correlation of their rankdata values, converted to float."""
     rx, ry = rankdata(x), rankdata(y)
     return float(np.corrcoef(rx, ry)[0, 1])
 
 
 def decile_share(kl_flat, k):
+    """Clip kl_flat at zero and return the fraction of its total contributed by its k largest values, or 0.0 when the clipped total is not positive."""
     clipped = np.clip(kl_flat, 0.0, None)
     total = clipped.sum()
     if total <= 0:
@@ -104,6 +111,7 @@ def decile_share(kl_flat, k):
 
 
 def main():
+    """Load every cell, sensitivity variant, and control per-position file and the variant manifests, then compute per-cell estimates and bootstrap intervals, the BF-1, BF-2, and BF-3 results, margin and pooled-correlation analyses, analytic FLOPs, and the identity floor. Write the assembled results as JSON to OUT, print a summary, and return None."""
     out = {"harvest": str(HARVEST), "cells": {}}
     raw = {t: load(t) for t in ALL}
     ss = {t: seq_sums(raw[t]) for t in ALL}
@@ -192,6 +200,7 @@ def main():
                                        and out["cells"][b]["dlnppl"] > 0.005),
             })
     def bf1_fires(p):
+        """Return True exactly when p is both-estimable, dlnppl_diff is at most 0.02, kl_ratio is at least 1.5 with its interval lower bound above 1.5, and share_diff_pp is None or at most 0.5."""
         return bool(p["both_estimable"] and p["dlnppl_diff"] <= 0.02
                     and p["kl_ratio"] >= 1.5 and p["kl_ratio_ci"][0] > 1.5
                     and (p["share_diff_pp"] is None or p["share_diff_pp"] <= 0.5))

@@ -99,19 +99,23 @@ SAMPLE_SEED_BASE = 777000                  # sampled-token seed (IN-13)
 NOISE_DOSE, NOISE_SEED = 0.01, 99          # Step 2's control (IN-14)
 
 def rss_gb():
+    """Return the process peak resident set size, ru_maxrss divided by 1e6."""
     return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6
 
 def state(phase, **kw):
+    """Append a JSON record containing phase, the current time rounded to one decimal, and any keyword fields to the STATE file, flushing and fsyncing it. Also print the record prefixed with STATE and return None."""
     rec = {"phase": phase, "t": round(time.time(), 1), **kw}
     with open(STATE, "a") as fh:
         fh.write(json.dumps(rec) + "\n"); fh.flush(); os.fsync(fh.fileno())
     print("STATE", json.dumps(rec))
 
 def dump_fsynced(obj, path):
+    """Write obj to path as JSON with one-space indentation, then flush and fsync the file before returning None."""
     with open(path, "w") as fh:
         json.dump(obj, fh, indent=1); fh.flush(); os.fsync(fh.fileno())
 
 def probe():
+    """Collect the Python version and platform, GPU name and total memory from nvidia-smi, versions or missing-package errors for torch, transformers, datasets, safetensors, and numpy, free disk space, and total RAM from /proc/meminfo where available. Log the resulting dictionary through state as the probe phase and return it."""
     import platform, subprocess
     info = {"python": sys.version.split()[0], "platform": platform.platform()}
     try:
@@ -263,6 +267,7 @@ def bootstrap_cis(records, seed=BOOT_SEED, resamples=BOOT_RESAMPLES):
 
 # ================= STEPS 3–4 ============================================
 def steps3_4(probe_info):
+    """Run the Step 3 calibration and Step 4 fused scoring campaign: load the staged manifests and dense model, build the reference cache, and score the six variants plus the identity and noise controls, writing state, score, per-position, variant-manifest, Step 3 manifest, Step 3-4 manifest, and results files under WORK. Enforce the coded disk, timing, memory, cache, construction, and per-position checks, skipping already-complete variants and controls and exiting nonzero on blocked or failed checks, with the model snapshot deleted near the end. The probe_info argument is accepted but not used in the body, and the function returns None on success."""
     import struct
     import numpy as np
     import torch
@@ -273,6 +278,7 @@ def steps3_4(probe_info):
     results = {}
 
     def vram_gb():
+        """Return peak CUDA memory allocated, divided by 1e9 and rounded to two decimals."""
         return round(torch.cuda.max_memory_allocated() / 1e9, 2)
 
     # ---- inputs ---------------------------------------------------------
@@ -360,6 +366,7 @@ def steps3_4(probe_info):
 
     # --- corpus builders --------------------------------------------------
     def get_texts(split, n, length):
+        """Load the named wikitext-2-raw-v1 split, join its non-blank texts, and tokenize the result with the enclosing tokenizer. Return n consecutive length-token blocks as batch-dimension tensors on DEVICE."""
         from datasets import load_dataset
         ds = load_dataset("Salesforce/wikitext", "wikitext-2-raw-v1", split=split)
         text = "\n\n".join(t for t in ds["text"] if t.strip())
@@ -436,7 +443,9 @@ def steps3_4(probe_info):
                               ("down", layer.mlp.down_proj)]:
                 targets[(li, name)] = mod
         def mk(key):
+            """Return a forward hook bound to key that accumulates absolute input-activation sums and token counts in the enclosing sums and counts dictionaries."""
             def hook(mod, inp, out):
+                """Add the per-channel sum of absolute values of inp[0], converted to float and summed over dimensions 0 and 1, into sums[key], and add its batch-by-sequence token count to counts[key]. The mod and out arguments are ignored and None is returned."""
                 x = inp[0].detach().float()
                 s = x.abs().sum(dim=(0, 1))
                 sums[key] = sums[key] + s if key in sums else s
@@ -476,6 +485,7 @@ def steps3_4(probe_info):
         return importances, ntok, time.time() - t0
 
     def save_torch_fsynced(obj, path):
+        """Save obj to path with torch.save in binary mode, then flush and fsync the file before returning None."""
         with open(path, "wb") as fh:
             torch.save(obj, fh); fh.flush(); os.fsync(fh.fileno())
 
@@ -625,6 +635,7 @@ def steps3_4(probe_info):
     #     which also accumulates the pooled mean NLL from cache files) ---
     @torch.no_grad()
     def build_ref_cache(seqs, tag):
+        """For each sequence, load its cached reference log-probabilities and shifted targets from WORK/refcache, or run the enclosing model and save fp16 log-probabilities for all but the last position together with the shifted targets. Accumulate target NLL over all sequences and return a dictionary with token and position counts, wall time, tokens per second, mean NLL, dense perplexity, and peak VRAM and RSS values."""
         t0 = time.time(); ntok = 0; nll_sum = 0.0; npos = 0
         for i, s in enumerate(seqs):
             fp = os.path.join(WORK, "refcache", f"{tag}-seq{i}.pt")
@@ -714,6 +725,7 @@ def steps3_4(probe_info):
     #     to the last fully completed sequence. -------------------------
     @torch.no_grad()
     def score_variant(m, seqs, tag, cache_tag):
+        """Score model m against the cache_tag reference cache for sequences not already recorded in score-{tag}.jsonl, appending fsynced per-sequence KL, flip, and NLL records and packed per-position records containing KL, change in NLL, flip, token class, reference and variant margins, a Gumbel-max sampled reference token seeded by sequence index, and its log-ratio; on resume, truncate any per-position bytes beyond the completed sequences. Return aggregate KL, flip rate, mean per-sequence change in NLL, token counts, timing, and peak VRAM and RSS values."""
         path = os.path.join(WORK, f"score-{tag}.jsonl")
         done = {}
         if os.path.exists(path):
@@ -804,6 +816,7 @@ def steps3_4(probe_info):
 
     # --- variant construction (Step 2's forms, closing over the dense) --
     def prune_wanda_from_norms(norms_dict, keep_frac):
+        """Build a CPU copy of the enclosing model state dict and a deep copy of its config, scoring each layer's MLP channels from gate and up weight magnitudes weighted by the gate norms plus down weight magnitudes weighted by the down norms. Keep the top ra_keep_per_layer(inter, keep_frac) channels per layer by slicing gate and up rows and down columns, set the config intermediate size accordingly, and return the config, new state dict, and total channels removed."""
         import copy as _copy
         sd = {k: v.cpu() for k, v in model.state_dict().items()}
         cfg2 = _copy.deepcopy(model.config)
@@ -825,6 +838,7 @@ def steps3_4(probe_info):
         return cfg2, new_sd, total_removed
 
     def remap_rb(blocks_to_remove):
+        """Copy the enclosing model state dict to CPU and deep-copy its config with num_hidden_layers reduced by len(blocks_to_remove). Delegate removal and reindexing to remap_block_state_dict and return the config, remapped state dict, and surviving block indices."""
         import copy as _copy
         sd = {k: v.cpu() for k, v in model.state_dict().items()}
         cfg2 = _copy.deepcopy(model.config)
@@ -1090,6 +1104,7 @@ def steps3_4(probe_info):
     # --- full-position controls (PLAN-v12 §C; IN-14): identity, then
     #     noise, each scored on the full corpus in the campaign's forms.
     def score_control(tag, var, extra):
+        """Return the existing manifest and log a skip if variant_complete(tag) finds the control already complete; otherwise score var on the enclosing scoring sequences against the s1c cache, verify the per-position record count, compute bootstrap confidence intervals, and write the variant manifest merging extra. On a per-position count mismatch, write the results and Step 3-4 manifest and exit with status 7; on success, log the control result and return its manifest."""
         done_man = variant_complete(tag)
         if done_man is not None:
             state("control-resumed-skip", control=tag,
@@ -1191,6 +1206,7 @@ def steps3_4(probe_info):
     print("STEP34_DONE")
 
 def main():
+    """Probe the environment, check the bound versions, and run steps3_4 when SESSION is s1c. For any other SESSION value, print an unknown-session message and exit with status 1."""
     info = probe()
     check_bound_versions(info)
     if SESSION == "s1c":

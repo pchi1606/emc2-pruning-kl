@@ -28,6 +28,7 @@ ALL = CELLS + SENS + ["identity", "noise"]
 
 
 def load(tag):
+    """Read and unpack HARVEST/perpos-{tag}.bin as REC records, asserting that the byte length is a multiple of the record size and the record count is a multiple of SEQ. Return a dictionary of float64 column arrays keyed kl, dnll, flip, cls, mref, mvar, stok, and slr, together with the number of sequences."""
     data = (HARVEST / f"perpos-{tag}.bin").read_bytes()
     assert len(data) % REC.size == 0
     n = len(data) // REC.size
@@ -40,6 +41,7 @@ def load(tag):
 
 
 def pct(vals, q):
+    """Return the linearly interpolated q-th percentile of vals, with q on a 0-to-100 scale, as a float."""
     s = np.sort(vals)
     pos = (len(s) - 1) * q / 100.0
     lo = int(np.floor(pos)); hi = min(lo + 1, len(s) - 1)
@@ -47,11 +49,13 @@ def pct(vals, q):
 
 
 def main():
+    """Read the filed analysis at ANA and independently recompute per-cell values and intervals, BF-2, BF-3 shares, BF-1 intervals, and dispersion diagnostics from the per-position files, recording each comparison and failure. Write the results as JSON to OUT, print comparison, diagnostics, and BF-1 summaries, and exit with status 0 when the comparison failure list is empty and 1 otherwise."""
     ana = json.loads(ANA.read_text())
     out = {"cells": {}, "comparisons": []}
     fails = []
 
     def cmp(name, mine, filed, rel=1e-6):
+        """Compute the difference between mine and filed relative to filed, or the absolute difference when filed is zero, and append a comparison record with name, both values, relative difference, and pass flag to out. Append name to fails when the difference exceeds rel, and return None."""
         d = abs(mine - filed) / max(abs(filed), 1e-300) if filed != 0 else abs(mine - filed)
         ok = d <= rel
         out["comparisons"].append({"name": name, "recomputed": mine,
@@ -60,6 +64,7 @@ def main():
             fails.append(name)
 
     def cmp_ci(name, mine, filed):
+        """Compare both bounds of mine against filed through cmp at 1 percent relative tolerance, naming them name[0] and name[1]. Return None."""
         for k in (0, 1):
             cmp(f"{name}[{k}]", mine[k], filed[k], rel=0.01)
 
@@ -117,6 +122,7 @@ def main():
     n_pos = n_seq * SEQ
     k = -(-n_pos // 10)
     def share(tag):
+        """Load tag, clip its KL values at zero, and return the fraction of the clipped total contributed by the enclosing k largest values, where k is the ceiling of one tenth of the position count."""
         arr, _ = load(tag)
         cl = np.clip(arr["kl"], 0, None)
         srt = np.sort(cl)[::-1]

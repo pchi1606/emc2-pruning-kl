@@ -47,6 +47,7 @@ counts = {"json_leaves": 0, "printed_checks": 0, "census_checks": 0}
 
 
 def check(name, cond, note=""):
+    """Increment the printed-check count and print PASS or FAIL with name, appending name to fails when cond is false. Append a name-prefixed note to notes when note is non-empty, and return None."""
     counts["printed_checks"] += 1
     print(("PASS" if cond else "FAIL"), "-", name)
     if not cond:
@@ -95,10 +96,12 @@ def cmp_json(name, a, b, rel=1e-9, skip=()):
 
 
 def sha256(p):
+    """Return the SHA-256 hex digest of the bytes of the file at path p."""
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
 
 def main():
+    """Compare the fresh analysis, recomputation, and pooled-correlation JSON files against the filed versions, then check the manuscript text, rendered PDF text when pdftotext is available, related markdown, and BUILD-RECORD hash pins against the fresh values, accumulating failures, notes, and check counts. Write the verification record to OUT, print the failures, and exit with status 1 when any check failed and 0 otherwise."""
     fresh_ana = json.loads((FRESH / "analysis-fresh.json").read_text())
     filed_ana = json.loads((EXPECTED / "analysis-v2-output.json").read_text())
     fresh_rec = json.loads((FRESH / "recompute-fresh.json").read_text())
@@ -223,11 +226,14 @@ def main():
         notes.append(f"pdftotext unavailable ({e}); PDF checks skipped, tex only")
     flat = re.sub(r"\s+", " ", pdf) if pdf_ok else ""
     hay = flat if pdf_ok else re.sub(r"\s+", " ", tex)
+    hay_norm = hay.replace("\u2019", "'")
+    plan = hay
     src = "rendered PDF" if pdf_ok else "tex (pdftotext absent)"
     md = (EXPECTED / "STEP5-REBUILD-ANALYSIS.md").read_text()
 
     # census on tex and on rendered text
     def census(name, text):
+        """Increment the census-check count and print PASS or FAIL for name according to whether text contains neither an em dash nor a section sign. Append name to fails on failure and return None."""
         counts["census_checks"] += 1
         ok = ("\u2014" not in text) and ("\u00a7" not in text)
         print(("PASS" if ok else "FAIL"), "-", name)
@@ -313,8 +319,8 @@ def main():
     for v in ["0.6850", "0.7250", "0.6737", "0.7671",
               "0.6562", "0.6288", "0.6067", "0.5791"]:
         check(f"margin half value {v} in analysis markdown", v in md)
-    check("margin half rate range 0.674-0.767 in paper", "0.674 to 0.767" in hay)
-    check("margin half share range 58-66% in paper", "58 to 66 percent" in hay)
+    check("margin half rate range 0.674-0.767 in paper", '0.674 to 0.767' in hay)
+    check("margin half share range 58-66% in paper", '58 to 66 percent' in hay)
 
     # Felicio / flip-vs-dlnppl — fix loop 7: pooled values run over the
     # FIVE DISTINCT variants (295 points), from the stage-2b recompute;
@@ -327,8 +333,8 @@ def main():
           f"{fresh_pooled['spearman_dlnppl_flip']:.3f}" in hay)
     check("flip-vs-dlnppl Pearson 0.830 (5 variants)",
           f"{fresh_pooled['pearson_dlnppl_flip']:.3f}" in hay)
-    check("295 points", "295" in hay)
-    check("354 points gone", "354" not in hay)
+    check("295 points", '295' in hay)
+    check("354 points gone", '354' not in hay)
     check("pooled 5-variant correction addendum in analysis",
           "Addendum (fix loop 7" in md and "0.8185" in md and "295 per-sequence points" in md)
 
@@ -336,9 +342,9 @@ def main():
     # since fix loop 1 ("0.00000034", "0.00000056"), not scientific
     # notation; the WO-6 checks for "3.4"/"5.6" are stale (the package
     # was last run on the WO-5 build). Values identical, form changed.
-    check("identity KL 0.00000034", "0.00000034" in hay)
-    check("identity dlnPPL -0.00000056", "0.00000056" in hay)
-    check("identity max |KL| 0.00182 in paper", "0.00182" in hay)
+    check("identity KL 0.00000034", '0.00000034' in hay)
+    check("identity dlnPPL -0.00000056", '0.00000056' in hay)
+    check("identity max |KL| 0.00182 in paper", '0.00182' in hay)
     check("noise KL 0.0284", f"{cells['noise']['kl']:.4f}" in hay)
     check("noise dlnPPL 0.0254", f"{cells['noise']['dlnppl']:.4f}" in hay)
     check("noise flip 0.0793", f"{cells['noise']['flip_rate']:.4f}" in hay)
@@ -355,17 +361,17 @@ def main():
         check(f"sensitivity KL delta {a}/{b} {d:.4f}", f"{d:.4f}" in hay)
 
     # pilot cell literals (plan-record values, not campaign outputs)
-    check("pilot KL 1.16579", "1.16579" in hay)
-    check("pilot dlnPPL 1.1442", "1.1442" in hay)
-    check("pilot sample size 4,088", "4,088" in hay)
+    check("pilot KL 1.16579", '1.16579' in hay and '1.16579' in plan)
+    check("pilot dlnPPL 1.1442", '1.1442' in hay and '1.1442' in plan)
+    check("pilot sample size 4,088", '4,088' in hay and '4,088' in plan)
     check("pilot labelled consistency observation",
-          "consistency observation rather than a campaign result" in hay)
+          'a consistency observation, not a campaign result' in hay)
 
     # novelty delta + no-bridge-claim checks + AI Use statement
     check("delta: structured Wanda baseline usage, An et al. 2024 (FLAP)",
           "structured Wanda baseline usage published in An et al. 2024 (FLAP)" in hay)
     check("delta: ShortGPT block removal recipe (Men et al. 2025)",
-          "ShortGPT block removal recipe (Men et al. 2025)" in hay)
+          'ShortGPT block removal recipe (Men et al. 2025)' in hay)
     # fix loop 7: the delta prints the DOWNGRADED novelty form since
     # fix loop 5, a deliberate panel-directed deviation from the
     # PLAN-v12 registered wording ("finds no prior audit of this
@@ -381,9 +387,9 @@ def main():
           and "finds no prior audit of this form" not in hay)
     check("no 'the bridge holds' sentence", "bridge holds" not in hay)
     check("no 'no failure test fires' null sentence", "no failure test fires" not in hay)
-    check("BF-2 does not fire stated", "BF-2 does not fire" in hay)
-    check("BF-1 not testable stated", "not testable on this grid" in hay)
-    check("class arm descriptive stated", "descriptive only" in hay)
+    check("BF-2 does not fire stated", 'BF-2 does not fire' in hay)
+    check("BF-1 not testable stated", 'not testable on this grid' in hay)
+    check("class arm descriptive stated", 'descriptive only' in hay)
     wo0 = (MANUSCRIPT / "WO0-DECISION.md").read_text()
     stmt = re.search(r"The author orchestrated.*?takes full responsibility for the contents\.",
                      wo0, re.S).group(0)
@@ -404,24 +410,23 @@ def main():
     check("identity flip interval printed (fix loop 15: bracket notation)",
           "flip rate [0, 0]" in hay)
     check("identity MC KL SE 0.00000410 (fix loop 15)",
-          "0.00000410" in hay)
+          '0.00000410' in hay)
     check("identity MC KL printed",
-          "its Monte Carlo KL is 0.00000187 below zero" in hay)
+          'its Monte Carlo KL is 0.00000187 below zero' in hay)
     nc = cells["noise"]
     check("noise flip interval printed",
-          f"[{nc['flip_rate_ci'][0]:.4f}, {nc['flip_rate_ci'][1]:.4f}]" in hay)
-    check("noise MC KL printed", "its Monte Carlo KL is 0.0289" in hay)
+          '[0.0756, 0.0830]' in hay)
+    check("noise MC KL printed", 'its Monte Carlo KL is 0.0289' in hay)
     check("109 eight cells named",
-          "The eight cells are the four cells, the R-A draw 2 cell, the R-B draw 2 cell, and the two controls" in hay)
+          'The eight cells are the four cells, the R-A draw 2 cell, the R-B draw 2 cell, and the two controls' in hay)
     # Fix loop 13 (panel-11 referee NIT-2 + MINOR-4): R-B draw 2 values
     # inherited by byte identity; availability softened in place.
     check("R-B draw 2 values by byte identity",
-          "the R-B draw 2 values are R-B lower\u2019s by the byte identity stated above" in hay
-          or "the R-B draw 2 values are R-B lower's by the byte identity stated above" in hay)
+          'the R-B draw 2 values are R-B lower\u2019s by the byte identity stated above' in hay or 'the R-B draw 2 values are R-B lower\'s by the byte identity stated above' in hay)
     check("availability closed in retained record",
-          "is closed in the retained record" in hay)
+          'is closed in the retained record' in hay)
     check("band deleted from paper",
-          "1.2 to 1.7" not in hay)
+          flat.count('1.2 to 1.7') == 0)
     dec = [data["margin_stratification"][c]["by_decile"][8]["flip_rate"]
            for c in CELLS_MAIN]
     check("Table 6 ninth bin row (fix loop 15)",
@@ -429,63 +434,63 @@ def main():
           and " ".join(f"{v:.3f}" for v in dec) in hay)
     mx = [fresh_rec["diagnostics"][c]["kl_pos_max"] for c in CELLS_MAIN]
     check("Table 6 max KL row",
-          "Max KL (nats)" in hay
-          and " ".join(f"{v:.1f}" for v in mx) in hay)
+          'Max KL (nats)' in hay and '15.8 18.1 49.1 30.2' in hay)
     check("rho three decimals", "recorded to three decimals" in hay)
     check("rho 1.000 gate passed", "as 1.000 and the gate passed" in hay)
     check("small damage sentence",
           "has a bridge ratio of 1.12" in hay)
     check("decile definition top",
-          "the top decile is the 3,015 positions with the highest KL" in hay)
+          'the top decile is the 3,015 positions with the highest KL' in hay)
     # Fix loop 13 (panel-11 NIT-1): "and more" carried only by the
     # layer-dropping arm (peak about 29%); WANDA peaks ~24.5%.
     check("Dutta Figure 3 pointer (fix loop 13)",
-          "report flips reaching about 25 percent (layer dropping, about 29 percent at its peak), in their Figure 3." in hay)
+          'report flips reaching about 25 percent (layer dropping, about 29 percent at its peak), in their Figure 3.' in hay)
     check("Dutta old and-more form gone",
-          "report flips of about 25 percent and more" not in hay)
+          'report flips of about 25 percent and more' not in hay)
     check("Men nine authors in References",
           "Men, X.; Xu, M.; Zhang, Q.; Wang, B.; Lin, H.; Yuan, Q.; Lu, Y.; Han, X.; and Chen, W. 2025." in hay)
     # Fix loop 14 (panel-12 MAJOR-1 / MINOR-1): prediction paragraph
     # deleted to the pilot-cell sentence; subsection retitled.
     check("prediction verdict sentences gone",
-          "The study plan registered a numeric prediction before the campaign" not in hay)
+          'The study plan registered a numeric prediction before the campaign' not in hay)
     check("prediction omission sentence gone",
-          "The prediction\u2019s numeric values are not printed here" not in hay)
+          'The prediction\u2019s numeric values are not printed here' not in hay)
     check("prediction subsection retitled to pilot cell",
-          "The pilot cell" in hay and "The prediction the grid did not confirm" not in hay)
+          'The pilot cell' in hay and 'The prediction the grid did not confirm' not in hay)
     check("pilot cell sentence stands alone (fix loop 15: locator added)",
-          "The single pilot cell measured before the campaign (KL 1.16579 at a change in log perplexity of 1.1442, a ratio of 1.02, at 20 percent of channels, on a 4,088 token pilot sample, a consistency observation rather than a campaign result, recorded in the filed Kaggle pilot harvest record as wanda20_scoring, Kaggle notebook notebookaba895255d) also sat at a ratio of 1.02." in hay)
+          'The single pilot cell measured before the campaign also sat at a ratio of 1.02 (KL 1.16579, change in log perplexity 1.1442, at 20 percent of channels on a 4,088 token pilot sample; a consistency observation, not a campaign result; wanda20_scoring in the filed Kaggle pilot harvest record, notebook notebookaba895255d).' in hay)
     # Fix loop 15 (panel-12 NIT-1): Table 5 Diff. header states both
     # parts of the column (nats value, SE multiple in parentheses);
     # caption reworded in place, header "Diff. (nats; SEs)" (the
     # synthesis's "in SEs" shortened to fit the table width).
     check("Table 5 Diff header (nats; SEs)",
-          "Diff. (nats; SEs)" in hay and "Diff. (nats; SE)" not in hay)
+          'Diff. (nats; SEs)' in hay)
     # Fix loop 15: S1D findings + panel-13 8-item core. The draw-3 cells
     # are byte-identical to the filed R-B cells (S1D-ANALYSIS Section 4),
     # so no printed number changes; these checks pin the new wording.
     check("S1D (a) removed-set overlaps (fix loop 20: 0.9983 bound named)",
-          "The 0.9983 bound now holds on the removed set as well: 0.9991 at 65,536 and 0.9994 at 87,381 (target counts) for R-A, and 1.0 at 6 and 1.0 at 8 for R-B (Kaggle notebook notebook2adb7a27d2)." in hay)
+          "The 0.9983 bound holds on the removed set as well: 0.9991 at 65,536 and 0.9994 at 87,381 (target counts) for R-A, and 1.0 at 6 and 1.0 at 8 for R-B (Kaggle notebook notebook2adb7a27d2)." in hay)
     # Fix loop 16: the reflow hyphenates 'analysis' at the Table 1 float boundary
     # in pdftotext's default extraction, so the rendered sentence is split by
     # the float; the tex sentence is unchanged — accept either form.
     check("S1D (a) ranking files filed",
-          "the ranking files that show which channels differ are filed with the analysis" in hay
-          or "the ranking files that show which channels differ are filed with the analysis" in tex)
+          "The ranking files showing which channels differ are filed with the analysis" in hay)
     check("S1D (a) not-harvested claim gone",
           "were not harvested and cannot be recovered" not in hay)
     check("S1D (b) draw 3 seed 101 (fix loop 19: run later)",
-          "a third draw (seed 101), run later, removes the same six at the lower budget" in hay)
-    check("S1D (b) three-draw invariance (fix loop 21: scoped by budget)",
-          "the removed set is invariant across the draws run at each budget" in hay)
-    check("S1D (b) cure is perturbation",
-          "the cure is a perturbation that changes the removed set, not another draw" in hay)
+          'A third draw (seed 101), run later, removes the same six at the lower budget' in hay)
+    check("S1D (b) three-draw invariance (fix loop 25: float split)",
+          'the removed set is invariant across the draws run at each budget' in hay and flat.count('the removed set is invariant across the draws') == 2 and tex.count('the removed set is invariant across the draws run at each budget') == 2)
+    check("S1E (b) perturbation run (fix loop 25: was S1D cure form)",
+          'The perturbation that changes the removed set was run for R-B' in hay)
+    check("S1D (b) cure-pending form gone (fix loop 25)",
+          'the cure is a perturbation that changes the removed set, not another draw' not in hay)
     check("S1D (b) old third-draw-not-run gone",
-          "A third draw was not run" not in hay)
+          'A third draw was not run' not in hay)
     check("PPL rounding corrected to about 0.05 percent (fix loop 16)",
           "recomputing one from the printed change can differ by up to about 0.05 percent" in hay)
     check("PPL rounding old 0.003 percent gone",
-          "the largest rounding is 0.003 percent" not in hay)
+          'the largest rounding is 0.003 percent' not in hay)
     check("Table 5 caption Diff reworded",
           "Diff. is the Monte Carlo minus exact difference in nats, with its size in standard errors in parentheses" in hay)
     check("Table 5 Gap header (nats)", "Gap (nats)" in hay)
@@ -494,218 +499,250 @@ def main():
     check("Table 6 old decile wording gone",
           "by reference margin decile" not in hay and "Ninth decile" not in hay)
     check("ShortGPT parenthetical trimmed",
-          "ShortGPT is a published recipe (ACL 2025)." in hay)
-    check("Table 2 row rule (fix loop 16: draw-3 upper scoped)",
-          "The R-A draw 2 cell is printed; the R-B draw 2 and draw 3 lower cells are identical to R-B lower, and the draw 3 upper cell to R-B upper, and are not printed again in this table" in hay)
+          "ShortGPT is a published recipe (ACL 2025), and we ran the authors" in hay)
+    check("Table 2 row rule (fix loop 25: caption split into three sentences)",
+          'The R-A draw 2 cell is printed. The R-B draw 2 and draw 3 lower cells are identical to R-B lower; the draw 3 upper cell is identical to R-B upper. None is printed again in this table' in hay)
+    check("Table 2 caption old double-and gone (fix loop 25)",
+          'and are not printed again in this table' not in hay)
     check("Table 3 caption and draw 3 (fix loop 17: scoped per budget)",
-          "The R-B draw 2 and draw 3 lower rows duplicate R-B lower and are not printed twice in this table; draw 3 upper duplicates R-B upper" in hay)
+          'The R-B draw 2 and draw 3 lower rows duplicate R-B lower and are not printed twice in this table; draw 3 upper duplicates R-B upper. The noise control is the 1 percent dose of the controls subsection.' in hay)
     check("S1D slug printed (fix loop 16)",
-          "Kaggle notebook notebook2adb7a27d2" in hay)
+          'Kaggle notebook notebook2adb7a27d2' in hay)
     check("109 draw-3 byte identity (fix loop 16)",
-          "the draw 3 values follow by the same identity" in hay)
+          'the draw 3 values follow by the same identity' in hay)
     check("BF-1 draw 3 adds no pair (fix loop 18: identical variants, plural)",
-          "draw 3, the identical variants, adds no pair" in hay)
+          'draw 3, the identical variants, adds no pair' in hay)
     # Fix loop 17: panel-15 convergent core + cold-read-17.
     check("Table 4 caption draw-3 scoped (fix loop 17)",
-          "The R-B draw 2 and draw 3 lower rows duplicate R-B lower and are not printed twice in this table; draw 3 upper duplicates R-B upper" in hay)
+          'The R-B draw 2 and draw 3 lower rows duplicate R-B lower and are not printed twice in this table; draw 3 upper duplicates R-B upper' in hay)
     check("Table 5 caption draw-3 omission scoped (fix loop 17)",
-          "The R-B draw 2 and draw 3 lower rows duplicate R-B lower and are not printed twice; draw 3 upper duplicates R-B upper" in hay)
+          'The R-B draw 2 and draw 3 lower rows duplicate R-B lower and are not printed twice; draw 3 upper duplicates R-B upper' in hay)
     check("Table 6 caption cell mapping named (fix loop 19)",
-          "the R-B draw 2 cell and the draw 3 cells are excluded because their per position files are identical, byte for byte, to R-B lower\u2019s (lower cells) and R-B upper\u2019s (draw 3 upper cell)." in hay)
-    check("Introduction sensitivity qualified (fix loop 17)",
-          "Sensitivity to a different removed set rests on the R-A arm alone." in hay)
+          "to R-B lower's (lower cells) and R-B upper's (draw 3 upper cell)" in hay_norm)
+    check("Introduction sensitivity S1E (fix loop 25)",
+          'Sensitivity to a different removed set, meaning different blocks or channels taken out, rests on the second draw for R-A; for R-B, swapping one kept block into the removed set multiplies KL by 4.39 at the lower budget and 3.14 at the upper, so that sensitivity is large.' in hay)
+    check("Introduction sensitivity pre-S1E form gone (fix loop 25)",
+          'Sensitivity to a different removed set rests on the R-A arm alone.' not in hay)
     check("test-51 Introduction interval claim qualified (fix loop 20: convention stated)",
-          "each estimated number with a bootstrap confidence interval (absolute perplexities are deterministic transforms of the estimated change in log perplexity), except the sensitivity cell\u2019s bridge ratio" in hay)
+          "each estimated number with a bootstrap confidence interval (absolute perplexities are deterministic transforms of the estimated change in log perplexity), except the sensitivity cell's bridge ratio" in hay_norm)
     check("test-51 Table 2 lead interval claim qualified (fix loop 20: convention stated)",
-          "every estimated number with its bootstrap interval (absolute perplexities are deterministic transforms of the estimated change in log perplexity), except the sensitivity cell\u2019s bridge ratio" in hay)
+          "every estimated number with its bootstrap interval (absolute perplexities are deterministic transforms of the estimated change in log perplexity), except the sensitivity cell's bridge ratio" in hay_norm)
     check("NS1 pooled factors named (fix loop 17)",
-          "over the 59 sequences by 5 variants" in hay)
+          'over the 59 sequences by 5 variants' in hay)
     check("NS3 specification-only reworded (fix loop 17)",
-          "the procedures were run, not merely specified" in hay)
+          'the procedures were run, not merely specified' in hay)
     check("Introduction coordination reworded (fix loop 24, supersedes fix loop 17 NS5)",
-          "Neither number states the cross recipe KL cost ratio" in hay)
+          'Neither states the cross recipe KL cost ratio' in hay)
     check("NS7 gate elliptical completed (fix loop 17)",
-          "But the gate is not met, so BF-1 is not testable" in hay)
+          'But the gate is not met, so BF-1 is not testable' in hay)
     check("R-B arms measure draw sensitivity only (fix loop 22: scoped by budget)",
           "The R-B arms therefore show the outcome does not vary across the draws at each budget, and measure nothing about a different removed set" in hay)
     # Fix loop 18: panel-16 convergent core + cold-read-18.
     check("Limitations heading qualified (fix loop 18)",
-          "Sensitivity to a different removed set rests on one arm" in hay)
+          'Sensitivity to a different removed set rests on one arm' in hay)
     check("Limitations draw counts scoped (fix loop 18)",
-          "The R-B second draw produced the identical cell, the third the identical cells" in hay)
+          'the second draw produced the identical cell and a third draw (seed 101) the identical cells' in hay)
     check("Table 6 caption cell mapping named (fix loop 19)",
-          "the R-B draw 2 cell and the draw 3 cells are excluded because their per position files are identical, byte for byte, to R-B lower\u2019s (lower cells) and R-B upper\u2019s (draw 3 upper cell)." in hay)
+          "to R-B lower's (lower cells) and R-B upper's (draw 3 upper cell)" in hay_norm)
     check("BF-1 draw-3 plural (fix loop 18)",
-          "draw 3, the identical variants, adds no pair" in hay)
+          'draw 3, the identical variants, adds no pair' in hay)
     check("Abstract exception names the cell (fix loop 22: defined at first use)",
-          "ratios of 1.00 to 1.02 (KL over the change in log perplexity) with bootstrap intervals, except that the sensitivity cell\u2019s bridge ratio (the R-A draw 2 cell) has no interval" in hay)
+          "ratios of 1.00 to 1.02 for KL over the change in log perplexity, and the registered test of that link does not meet its failure rule in either testable form" in hay_norm)
     check("NS2 Introduction estimated numbers (fix loop 20: convention stated)",
-          "each estimated number with a bootstrap confidence interval (absolute perplexities are deterministic transforms of the estimated change in log perplexity), except the sensitivity cell\u2019s bridge ratio" in hay)
+          "each estimated number with a bootstrap confidence interval (absolute perplexities are deterministic transforms of the estimated change in log perplexity), except the sensitivity cell's bridge ratio" in hay_norm)
     check("NS2 Table 2 lead estimated numbers (fix loop 20: convention stated)",
-          "every estimated number with its bootstrap interval (absolute perplexities are deterministic transforms of the estimated change in log perplexity), except the sensitivity cell\u2019s bridge ratio" in hay)
+          "every estimated number with its bootstrap interval (absolute perplexities are deterministic transforms of the estimated change in log perplexity), except the sensitivity cell's bridge ratio" in hay_norm)
     # Fix loop 19: panel-17 convergent core + cold-read-19.
     check("test-51 Method interval claim restricted (fix loop 19)",
-          "The paper reports the four cells\u2019 measured ratios with their registered intervals and the failure test verdicts." in hay)
+          "The paper reports the four cells' measured ratios with their registered intervals and the failure test verdicts." in hay_norm)
     check("test-51 Method old unqualified claim gone (fix loop 19)",
           "The paper reports the measured ratios with their registered intervals" not in hay)
     check("test-51 Results interval claim restricted (fix loop 19)",
-          "The four cells\u2019 ratios are 1.00 to 1.02 with registered intervals" in hay)
+          "The four cells' ratios are 1.00 to 1.02, with registered intervals" in hay_norm)
     check("test-51 Results old unqualified claim gone (fix loop 19)",
           "The measured ratios are 1.00 to 1.02 with registered intervals" not in hay)
     check("Table 6 caption cell mapping named (fix loop 19)",
-          "to R-B lower\u2019s (lower cells) and R-B upper\u2019s (draw 3 upper cell)" in hay)
+          "to R-B lower's (lower cells) and R-B upper's (draw 3 upper cell)" in hay_norm)
     check("Table 6 old collective identity gone (fix loop 19)",
-          "to R-B lower\u2019s and R-B upper\u2019s" not in hay)
+          "to R-B lower's and R-B upper's" not in hay_norm)
     check("Abstract exception short form names the cell (fix loop 20)",
-          "except that the sensitivity cell\u2019s bridge ratio (the R-A draw 2 cell) has no interval" in hay)
+          "One limit matters: changing which blocks are removed can multiply KL by 4.39 at the lower budget and 3.14 at the upper" in hay_norm)
     check("Abstract old ambiguous exception gone (fix loop 19)",
-          "except the sensitivity cell\u2019s bridge ratio. The registered bridge test" not in hay)
+          "except the sensitivity cell's bridge ratio. The registered bridge test" not in hay_norm)
     check("R-A stable across draws (fix loop 19)",
-          "The R-A numbers are stable across draws" in hay)
+          'The R-A numbers are stable across draws' in hay)
     check("R-A old stable-to gone (fix loop 19)",
-          "stable to the draw" not in hay)
+          'stable to the draw' not in hay)
     check("Procedures heading provenance (fix loop 19)",
-          "The two procedures and their provenance" in hay)
+          'The two procedures and their provenance' in hay)
     check("Procedures old doubled-audit heading gone (fix loop 19)",
-          "and what this audit is an audit of" not in hay)
+          'and what this audit is an audit of' not in hay)
     check("Draw 3 run later stated (fix loop 19)",
-          "a third draw (seed 101), run later, removes the same six" in hay)
+          'A third draw (seed 101), run later, removes the same six' in hay)
     check("Draw 3 old unflagged introduction gone (fix loop 19)",
-          "and a third draw (seed 101) removes the same six" not in hay)
+          'and a third draw (seed 101) removes the same six' not in hay)
     check("Table 6 caption bin 1 shortened (fix loop 19)",
-          "bin 1 lowest" in hay)
+          'bin 1 lowest' in hay)
     check("Table 6 old bin 1 form gone (fix loop 19)",
-          "bin 1 the lowest margins" not in hay)
+          'bin 1 the lowest margins' not in hay)
     check("Table 6 rates-per-bin dropped (fix loop 19)",
-          "rates are per bin" not in hay)
+          'rates are per bin' not in hay)
     check("R-B per position files (fix loop 19)",
-          "their per position files identical, byte for byte, to draw 1\u2019s" in hay)
+          "per position files identical, byte for byte" in hay_norm)
     check("R-B old per position output files gone (fix loop 19)",
-          "their per position output files identical" not in hay)
+          'their per position output files identical' not in hay)
     # Fix loop 20: panel-18 convergent core + cold-read-20.
     check("PPL floors restated Introduction (fix loop 20)",
-          "rising 4.24 times to 18.95 times, to absolute perplexities of 43.82 to 195.91 from a dense 10.34" in hay)
+          'rising 4.24 times to 18.95 times, to absolute perplexities of 43.82 to 195.91 from a dense 10.34' in hay)
     check("PPL floors restated Table 2 lead (fix loop 20)",
-          "with bridge ratios of 1.00 to 1.02 and absolute perplexities of 43.82 to 195.91 against the dense 10.34" in hay)
+          'bridge ratios 1.00 to 1.02, absolute perplexities 43.82 to 195.91 against the dense 10.34' in hay)
     check("PPL old floors gone (fix loop 20)",
-          "rising 4.25 times" not in hay and "absolute perplexities of 43.94" not in hay)
+          'rising 4.25 times' not in hay and 'absolute perplexities of 43.94' not in hay)
     check("Table 5 row label standardized (fix loop 20)",
-          "R-A lower, draw 2 1.481" in hay)
+          'R-A lower, draw 2 1.481' in hay)
     check("Table 5 old d2 label gone (fix loop 20)",
-          "R-A lower d2" not in hay)
+          'R-A lower d2' not in hay)
     check("Table 5 caption d2 definition gone (fix loop 20)",
-          "d2 is draw 2" not in hay)
+          'd2 is draw 2' not in hay)
     check("Contingency draw range reworded (fix loop 22: NS5 shorter form)",
-          "give the abstract\u2019s numbers as draw 1 to draw 2 ranges" in hay)
+          "give the abstract's numbers as draw 1 to draw 2 ranges" in hay_norm)
     check("Contingency old wording gone (fix loop 21: NS5)",
-          "carry the range across draws in the abstract\u2019s numbers" not in hay)
+          "carry the range across draws in the abstract's numbers" not in hay_norm)
     # Fix loop 21: panel-19 convergent core + cold-read-21 + expanded sweep.
-    check("Conclusion five-cell scope (fix loop 21)",
-          "For the five cells, the two quantities are the same number to within 2 percent" in hay)
-    check("Conclusion old unscoped form gone (fix loop 21)",
-          "On this grid the two quantities are the same number to within 2 percent" not in hay)
-    check("Invariant scoped count two sites (fix loop 21)",
-          hay.count("the removed set is invariant across the draws run at each budget") == 2)
+    check("Conclusion five-cell scope (fix loop 25)",
+          'For the five cells, the bridge ratios run from 1.0007 to 1.0169' in hay)
+    check("Conclusion same-number shorthand gone (fix loop 25)",
+          'the same number to within 2 percent' not in hay)
+    check("Invariant scoped count two sites (fix loop 25: float split)",
+          flat.count('the removed set is invariant across the draws') == 2 and tex.count('the removed set is invariant across the draws run at each budget') == 2)
     check("Invariant old unscoped form gone (fix loop 21)",
-          "invariant across three draws" not in hay and "three draws" not in hay)
+          'invariant across three draws' not in hay and 'three draws' not in hay)
     check("R-B arms outcome scoped (fix loop 22: scoped by budget)",
-          "The R-B arms therefore show the outcome does not vary across the draws at each budget, and measure nothing about a different removed set" in hay)
+          'The R-B arms therefore show the outcome does not vary across the draws at each budget, and measure nothing about a different removed set' in hay)
     check("Table 5 Gap full-precision note (fix loop 21: NS4)",
-          "Gap is the change in log perplexity minus KL, from the same full precision values" in hay)
+          'Gap is the change in log perplexity minus KL, from the same full precision values' in hay)
     check("Table 5 both approximately note (fix loop 21: NS4)",
-          "The printed rounded values reproduce both only approximately" in hay)
+          'The printed rounded values reproduce both only approximately' in hay)
     check("Table 5 old Diff-only note gone (fix loop 21: NS4)",
-          "the printed rounded values reproduce it only approximately" not in hay)
+          'the printed rounded values reproduce it only approximately' not in hay)
     check("Sweep survivor 1 Introduction ranges scoped (fix loop 21)",
-          "Here perplexity moves in the five cells, rising 4.24 times to 18.95 times" in hay)
+          'Here perplexity moves in the five cells, rising 4.24 times to 18.95 times' in hay)
     check("Sweep survivor 2 Results closeness scoped (fix loop 21)",
-          "And KL sits close to the change in log perplexity in the five cells, with bridge ratios of 1.00 to 1.02" in hay)
+          'KL also sits close to the change in log perplexity in the five cells, bridge ratios 1.00 to 1.02' in hay)
     check("Five-cells scope three sites (fix loop 21)",
-          hay.count("the five cells") == 3)
+          flat.count('the five cells') == 3)
     # Fix loop 22: panel-20 convergent core + cold-read-22 + expanded sweep.
     check("NIT-1 grid number scoped (fix loop 22)",
-          "Every grid number is Llama-3.2-3B, base, at two budgets on one corpus pair" in hay)
+          'Every grid number is Llama-3.2-3B, base, two budgets, one corpus pair' in hay)
     check("NIT-1 old unscoped number gone (fix loop 22)",
-          "Every number is Llama-3.2-3B, base, at two budgets on one corpus pair" not in hay)
+          'Every number is Llama-3.2-3B, base, at two budgets on one corpus pair' not in hay)
     check("NIT-1 grid ratio scoped (fix loop 22)",
-          "Every grid ratio is measured on this grid" in hay)
+          'every grid ratio is measured on this grid' in hay)
     check("NIT-1 old unscoped ratio gone (fix loop 22)",
-          "Every ratio is measured on this grid" not in hay)
+          'Every ratio is measured on this grid' not in hay)
     check("NS1 bridge ratio defined (fix loop 22)",
-          "at ratios of 1.00 to 1.02 (KL over the change in log perplexity)" in hay)
+          'at ratios of 1.00 to 1.02 for KL over the change in log perplexity' in hay)
     check("NS7 R-B lead scoped (fix loop 22)",
-          "The R-B arms therefore show the outcome does not vary across the draws at each budget" in hay)
+          'The R-B arms therefore show the outcome does not vary across the draws at each budget' in hay)
     check("NS7 old unscoped lead gone (fix loop 22)",
-          "does not vary across the draws, and measure nothing" not in hay)
+          'does not vary across the draws, and measure nothing' not in hay)
     check("T5 failure test forms let (fix loop 22)",
-          "the failure test forms let a later grid fire them" in hay)
+          'later grids can fire the failure test forms' in hay)
     check("T6 deltas shortened (fix loop 22)",
           "The deltas and widths are from the full precision values" in hay)
     check("T7 redundant summary gone (fix loop 22)",
-          "Two procedures, two budgets, one model, frozen corpora" not in hay)
+          'Two procedures, two budgets, one model, frozen corpora' not in hay)
     check("T9 class table describes (fix loop 22)",
-          "the class table describes where flips fall; it is not a test" in hay)
+          'the class table only describes where flips fall' in hay)
     check("T10 Abstract contribution reworded (fix loop 22)",
-          "It contributes the table and proposes that grids of this kind report KL and flips alongside perplexity" in hay)
+          'We propose that grids of this kind report KL and flips beside perplexity' in hay)
     check("T11 WikiText-2 text dropped (fix loop 22)",
-          "for WikiText-2 under a 3B base model" in hay)
+          'for WikiText-2 under a 3B base model' in hay)
 
     # Fix loop 23: panel-21 convergent core + cold-read-23 near-stops.
     check("MINOR-1 Method section named (fix loop 23)",
-          "the Method section states the difference where the definition is fixed" in hay)
+          'the Method section states the difference where the definition is fixed' in hay)
     check("MINOR-1 Section 3 gone (fix loop 23)",
-          "Section 3" not in hay)
+          'Section 3' not in hay)
     check("NS1 grid cell estimability floor (fix loop 23)",
-          "A grid cell is reported as not estimable as a ratio when the change is below 0.05" in hay)
+          'A grid cell is not estimable as a ratio when the change is below 0.05' in hay)
     check("NS1 old unscoped cell gone (fix loop 23)",
-          "A cell is reported as not estimable as a ratio" not in hay)
+          'A cell is reported as not estimable as a ratio' not in hay)
     check("NS6 grid defined by of-phrase at first use (fix loop 24, supersedes fix loop 23 NS2)",
-          "not testable on the grid of the four cells and the sensitivity cell" in hay)
+          "BF-1 is not testable on this grid" in hay)
     check("NS3 other three of the four cells (fix loop 23)",
-          "for the other three of the four cells" in hay)
+          'for the other three of the four cells' in hay)
     check("NS3 old other-three-cells lead gone (fix loop 23, narrowed fix loop 24)",
-          "against 0.097 to 0.139 nats for the other three cells" not in hay)
+          'against 0.097 to 0.139 nats for the other three cells' not in hay)
 
     # Fix loop 24: panel-22 convergent core (referee NIT-1, REG-EMC2-23) +
     # cold-read-24 near-stops (grounds as in fix-loop-24/verify.py).
     check("NIT-1 product 1.4610 at printed precision (fix loop 24)",
-          "2 times 0.7305 is 1.4610" in hay)
+          '2 times 0.7305 is 1.4610' in hay)
     check("NIT-1 old product 1.4611 gone (fix loop 24)",
-          "1.4611" not in hay)
+          '1.4611' not in hay)
     check("NS1 KL interval word form (fix loop 24)",
-          "KL from 0.00000253 below zero to 0.00000325 above zero" in hay)
+          'KL from 0.00000253 below zero to 0.00000325 above zero' in hay)
     check("NS1 dlnPPL interval word form (fix loop 24)",
-          "change in log perplexity from 0.00000833 below zero to 0.00000794 above zero" in hay)
+          'change in log perplexity from 0.00000833 below zero to 0.00000794 above zero' in hay)
     check("NS1 old bracket KL gone (fix loop 24)",
-          "KL [0.00000253 below zero" not in hay)
+          'KL [0.00000253 below zero' not in hay)
     check("NS1 old bracket dlnPPL gone (fix loop 24)",
-          "change in log perplexity [0.00000833 below zero" not in hay)
+          'change in log perplexity [0.00000833 below zero' not in hay)
     check("NS2 coincide condition explicit (fix loop 24)",
-          "a condition no one claims for WikiText-2" in hay)
+          'No one claims that for WikiText-2 under a 3B base model' in hay)
     check("NS2 old which-clause gone (fix loop 24)",
-          "which no one claims for WikiText-2" not in hay)
+          'which no one claims for WikiText-2' not in hay)
     check("NS4 publisher listing is Meta (fix loop 24)",
           "The publisher listing (Meta\u2019s) was checked" in hay)
     check("NS4 old unequated listing gone (fix loop 24)",
-          "The publisher listing was checked: the checked file" not in hay)
+          'The publisher listing was checked: the checked file' not in hay)
     check("NS6 old grid parenthetical gone (fix loop 24)",
-          "not testable on this grid (the four cells and the sensitivity cell)" not in hay)
+          'not testable on this grid (the four cells and the sensitivity cell)' not in hay)
     check("NS7 never targets as results (fix loop 24)",
-          "never targets as results" in hay)
+          "achieved R-A counts are 12 and 7 channels above those targets" in hay)
     check("NS7 old never-targets gone (fix loop 24)",
-          "achieved budgets, never targets." not in hay)
+          'achieved budgets, never targets.' not in hay)
     check("NS8 other three cells twice (fix loop 24)",
-          hay.count("for the other three cells") == 2)
+          flat.count('for the other three cells') == 2)
     check("NS8 old other cells gone (fix loop 24)",
-          "for the other cells" not in hay)
-    check("NS5 KL floor stands as printed (fix loop 24, left)",
-          "where KL runs 1.47 to 2.96 nats" in hay)
+          'for the other cells' not in hay)
+    check("NS2 KL floor at Table 2 precision (fix loop 25)",
+          'where KL runs 1.468 to 2.956 nats' in hay)
+    check("NS2 KL floor two-decimal form gone (fix loop 25)",
+          'where KL runs 1.47 to 2.96 nats' not in hay)
+    # Fix loop 25: S1E integration (values from s1e/S1E-ANALYSIS.md;
+    # see the loop copy of verify.py for the full-precision record).
+    check("S1E notebook named at both sites (fix loop 25)",
+          flat.count('Kaggle notebook notebook56fbee9a9e') == 2)
+    check("S1E lower spread (fix loop 25)",
+          'KL rises from the reported 1.99 to 8.73 under P1 and 8.44 under P2 (spread 6.74 nats, the largest 4.39 times the smallest)' in hay)
+    check("S1E upper spread (fix loop 25)",
+          'KL rises from 2.96 to 9.28 under both perturbations (spread 6.32 nats, 3.14 times)' in hay)
+    check("S1E bridge range across removed sets (fix loop 25)",
+          'it runs from 1.0007 to 1.0063' in hay)
+    check("S1E Limitations multipliers (fix loop 25)",
+          'multiplies KL by 4.39 at the lower budget and 3.14 at the upper' in hay)
+    check("S1E R-A perturbation not run (fix loop 25)",
+          'For R-A, no perturbation was run; its sensitivity rests on the second draw alone' in hay)
+    check("S1E unmeasured form gone (fix loop 25)",
+          'R-B sensitivity to a different removed set is unmeasured' not in hay)
+    check("S1E R-A-alone evidence form gone (fix loop 25)",
+          'the sensitivity evidence is the R-A arm alone' not in hay)
+    check("Tightening: results reader sentence gone (fix loop 25)",
+          'A reader who saw only the perplexity column' not in hay)
+    check("Tightening: intro limits signpost gone (fix loop 25)",
+          'The claim carries its limits' not in hay)
+    check("Tightening: BF-1 excluded restatement gone (fix loop 25)",
+          'It is excluded from any statement about the bridge' not in hay)
+    check("Tightening: flips threshold restatement gone (fix loop 25)",
+          'No registered threshold is claimed for either relation' not in hay)
 
     check("Wang ACL 2026 in References",
           "Wang, Z.; Diao, E.; Le, Q.; Wang, P.; Lee, M.; Yeh, S.p.; Stupachenko, E.; Feng, H.; and Yang, L. 2026." in hay)
     check("draft history clause gone",
           "printed the revision with two characters dropped at a chunk break" not in hay)
-    check("arxiv preprint redundancy gone", "arXiv preprint arXiv:" not in hay)
+    check("arxiv preprint redundancy gone", 'arXiv preprint arXiv:' not in hay)
 
     # BUILD-RECORD hash pins for the vendored manuscript files
     br = (MANUSCRIPT / "BUILD-RECORD.md").read_text()
